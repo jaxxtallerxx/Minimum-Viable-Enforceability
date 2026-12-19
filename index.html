@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<script>
+  // Link /exec deployment MVE (akses: Anyone). Ganti bila deployment berganti.
+  window.MVE_API_URL = 'https://script.google.com/macros/s/AKfycbzZY2pkmmjwXXNwmY1Iz3-0Pf2_-qvqQG9Y_QMuQVDWuIiSJEVFI1fmZKbnJ1K5NIC4/exec';
+</script>
+<title>Minimum Viable Enforceability (MVE)</title>
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2338BDF8'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='22' text-anchor='middle' fill='%23062033'%3EMVE%3C/text%3E%3C/svg%3E">
+
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1220;--bg2:#0E1629;--card:#131C31;--card2:#18233D;--line:#22304D;--line2:#2D3E62;--text:#E6EDF7;--muted:#8A9BB8;--dim:#61718F;
+--cyan:#38BDF8;--cyan2:#7DD3FC;--cyanInk:#062033;--violet:#818CF8;--ok:#6EE7B7;--okBg:#0F3D2E;--warn:#FCD34D;--warnBg:#3F2E0A;--bad:#FCA5A5;--badBg:#3F1515;
+--neu:#A9B6CC;--neuBg:#1E2638;--r:14px;--font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--disp:'Space Grotesk','Inter',sans-serif}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:14px/1.55 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh;
+background-image:radial-gradient(900px 500px at 85% -10%,rgba(56,189,248,.10),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(129,140,248,.10),transparent 60%);background-attachment:fixed}
+a{color:var(--cyan2)}h1,h2,h3{font-family:var(--disp);letter-spacing:-.01em;margin:0}
+h1{font-size:28px;font-weight:600}h2{font-size:20px;font-weight:600}h3{font-size:16px;font-weight:600}
+p{margin:.4em 0}small,.muted{color:var(--muted)}.dim{color:var(--dim)}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 80px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.015),transparent),var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card.soft{background:var(--bg2)}.card+.card{margin-top:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.sp{flex:1}.col{display:flex;flex-direction:column;gap:10px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.btn{appearance:none;border:1px solid var(--line2);background:var(--card2);color:var(--text);border-radius:10px;padding:9px 14px;font:500 14px var(--font);cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:.15s}
+.btn:hover{border-color:var(--cyan);background:#1B2A4A}.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--cyan);border-color:var(--cyan);color:var(--cyanInk);font-weight:600}.btn.pri:hover{background:var(--cyan2)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}.btn.ghost:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.btn.danger{border-color:#5B2424;color:var(--bad)}.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}.btn.block{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;background:#0D1528;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:14px var(--font);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+textarea{min-height:84px;resize:vertical}label.f{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}label.f b{color:var(--text);font-weight:500}
+.fld{margin-bottom:14px}.hint{font-size:12px;color:var(--dim);margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500;white-space:nowrap}
+.pill.ok{background:var(--okBg);color:var(--ok)}.pill.warn{background:var(--warnBg);color:var(--warn)}.pill.bad{background:var(--badBg);color:var(--bad)}.pill.neu{background:var(--neuBg);color:var(--neu)}
+.pill.cy{background:rgba(56,189,248,.12);color:var(--cyan2)}.pill.vi{background:rgba(129,140,248,.14);color:#C7D2FE}
+.tag{display:inline-block;border:1px solid var(--line2);border-radius:6px;padding:1px 6px;font-size:11px;color:var(--muted)}
+.lvl{display:inline-flex;width:22px;height:22px;border-radius:6px;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.lvl.L{background:var(--neuBg);color:var(--neu)}.lvl.M{background:var(--warnBg);color:var(--warn)}.lvl.H{background:var(--badBg);color:var(--bad)}.lvl.X{background:#2A2140;color:#C4B5FD}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--cyan);color:var(--cyanInk);display:flex;align-items:center;justify-content:center;font:700 13px var(--disp);letter-spacing:.02em;box-shadow:0 0 24px rgba(56,189,248,.35)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav button{background:none;border:0;color:var(--muted);font:500 14px var(--font);padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.nav button.on{background:var(--text);color:var(--bg)}.nav button:hover:not(.on){color:var(--text)}
+.user{display:flex;align-items:center;gap:10px;cursor:pointer;padding:4px 6px 4px 12px;border:1px solid var(--line);border-radius:999px;position:relative}
+.av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 12px var(--font);background:linear-gradient(135deg,var(--cyan),var(--violet));color:var(--cyanInk)}
+.menu{position:absolute;right:0;top:44px;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:6px;min-width:180px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:9px 10px;border-radius:8px;font:14px var(--font);cursor:pointer}.menu button:hover{background:rgba(255,255,255,.05)}
+/* login */
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:0}
+.login .l{padding:40px 36px;display:flex;flex-direction:column;justify-content:center;background:rgba(11,18,32,.7);border-right:1px solid var(--line)}
+.login .r{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:48px}
+.orb{position:relative;flex:1;min-height:240px;display:flex;align-items:center;justify-content:center}
+.ring{width:min(40vw,460px,46vh);aspect-ratio:1;border-radius:50%;border:2px solid rgba(56,189,248,.35);position:relative;transform:rotateX(64deg);box-shadow:0 0 80px rgba(56,189,248,.18) inset}
+.mark{position:absolute;font:700 min(14vw,150px,17vh)/1 var(--disp);color:var(--cyan);letter-spacing:-.04em;text-shadow:0 18px 60px rgba(56,189,248,.45),0 2px 0 #0b6a93,0 4px 0 #09577a,0 6px 0 #074764}
+.dot{position:absolute;border-radius:50%}
+.hero-t{position:relative;z-index:2;max-width:520px}.hero-t h1{font-size:40px;line-height:1.1}.hero-t h1 span{color:var(--cyan)}
+.pinbox{letter-spacing:.6em;text-align:center;font:600 22px var(--font)}
+.namebtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);background:var(--bg2);border-radius:12px;color:var(--text);cursor:pointer;font:14px var(--font)}
+.namebtn:hover{border-color:var(--cyan)}
+/* steps */
+.steps{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+.step i{width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600}
+.step.done i{background:var(--okBg);border-color:var(--okBg);color:var(--ok)}.step.now i{background:var(--cyan);border-color:var(--cyan);color:var(--cyanInk)}.step.now{color:var(--text)}
+.step+.step:before{content:"";width:18px;height:1px;background:var(--line2);margin-right:2px}
+/* tabs */
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:16px 0;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:10px 12px;font:500 14px var(--font);cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--text);border-bottom-color:var(--cyan)}.tabs button[disabled]{opacity:.35;cursor:not-allowed}
+/* question blocks */
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg2)}.q+.q{margin-top:10px}
+.q .qt{font-size:12px;color:var(--cyan2);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;margin-top:8px;background:#0D1528}
+.opt:hover{border-color:var(--line2)}.opt.on{border-color:var(--cyan);background:rgba(56,189,248,.07)}
+.opt .rb{width:18px;height:18px;border-radius:50%;border:2px solid var(--line2);flex:none;margin-top:2px}.opt.on .rb{border-color:var(--cyan);box-shadow:inset 0 0 0 4px #0D1528;background:var(--cyan)}
+.opt.ro{cursor:default}.gen{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.gen button{background:none;border:1px dashed var(--line2);color:var(--muted);border-radius:999px;padding:4px 10px;font:12px var(--font);cursor:pointer}.gen button.on{border-style:solid;border-color:var(--violet);color:#C7D2FE}
+details{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}summary{cursor:pointer;color:var(--dim);font-size:12px}
+.ver{margin-top:10px;padding:10px;border-radius:10px;background:#0A1222;border:1px solid var(--line)}
+.vbtn{display:flex;gap:6px;flex-wrap:wrap}
+.vbtn button{border:1px solid var(--line2);background:none;color:var(--muted);border-radius:8px;padding:5px 10px;font:500 12px var(--font);cursor:pointer}
+.vbtn button.on.t{background:var(--okBg);color:var(--ok);border-color:var(--okBg)}.vbtn button.on.x{background:var(--warnBg);color:var(--warn);border-color:var(--warnBg)}
+.vbtn button.on.k{background:#2A2140;color:#C4B5FD;border-color:#2A2140}.vbtn button.on.c{background:var(--badBg);color:var(--bad);border-color:var(--badBg)}
+/* misc */
+.metric{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}.metric>b{display:block;font:600 26px var(--disp)}.metric span{font-size:12px;color:var(--muted)}
+.banner{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:rgba(56,189,248,.06);display:flex;gap:10px;align-items:flex-start}
+.banner.warn{background:rgba(252,211,77,.06);border-color:#5A4512}.banner.bad{background:rgba(252,165,165,.06);border-color:#5B2424}
+.files{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.fchip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line2);border-radius:8px;padding:3px 8px;font-size:12px;color:var(--muted);max-width:100%}
+.fchip a{color:var(--cyan2);text-decoration:none}.fchip button{background:none;border:0;color:var(--dim);cursor:pointer;padding:0 2px}
+.list .it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.list .it:last-child{border-bottom:0}
+table.t{width:100%;border-collapse:collapse;font-size:13px}table.t th{text-align:left;color:var(--muted);font-weight:500;padding:8px;border-bottom:1px solid var(--line)}table.t td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tscroll{overflow-x:auto}
+.ctl{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg2)}.ctl+.ctl{margin-top:10px}
+.capr{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 0;border-top:1px dashed var(--line)}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(230px,1fr));gap:12px;overflow-x:auto}
+.kcol{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:200px}.kcol.over{border-color:var(--cyan)}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;cursor:pointer}.kcard:hover{border-color:var(--line2)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--cyan)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line2);color:var(--text);padding:10px 16px;border-radius:12px;z-index:100;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:92vw}
+.toast.err{border-color:#7F2E2E;color:var(--bad)}
+.ovl{position:fixed;inset:0;background:rgba(3,7,15,.7);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.loading{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet));z-index:200;animation:ld 1.2s infinite;width:40%}
+@keyframes ld{0%{left:-40%}100%{left:100%}}
+.empty{text-align:center;padding:36px 16px}.empty .logo{margin:0 auto 12px;width:52px;height:52px;font-size:16px}
+.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--cyan)}
+.sec{margin-top:22px}.sec>h3{margin-bottom:10px}
+@media(max-width:820px){.login{grid-template-columns:1fr}.login .r{order:-1;padding:24px}.orb{min-height:200px}.orb .dot:nth-child(4){right:3%!important;top:62%!important;width:28px!important;height:28px!important}.orb .dot:nth-child(3){left:72%!important;top:12%!important}.ring{width:min(64vw,280px)}.mark{font-size:min(22vw,96px)}.hero-t h1{font-size:28px}.login .l{padding:28px 20px;border-right:0}
+.capr{grid-template-columns:1fr}.wrap{padding:14px 12px 80px}h1{font-size:23px}.kan{grid-template-columns:repeat(4,82vw)}.user .nm{display:none}}
+@media print{body{background:#fff;color:#111}.top,.noprint,.tabs,.btn{display:none!important}.card,.ctl,.metric,.q{background:#fff;border-color:#ccc;color:#111}.muted,small{color:#444}
+.pill{border:1px solid #999}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="picker" hidden accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt,.csv">
+<script>
+/* ============================================================ helpers */
+const $ = s => document.querySelector(s);
+const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = iso => { if (!iso) return '—'; const d = new Date(iso); return isNaN(d) ? esc(iso) : d.toLocaleString('id-ID', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}); };
+const fmtD = iso => { if (!iso) return '—'; const d = new Date(iso); return isNaN(d) ? esc(iso) : d.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'}); };
+const initials = n => (String(n || '?').match(/[A-Za-zÀ-ÿ0-9]+/g) || ['?']).slice(0, 2).map(x => x[0].toUpperCase()).join('');
+const kb = n => { n = +n || 0; return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; };
+let pending = 0;
+function busy(on) { pending += on ? 1 : -1; let el = $('#ld'); if (pending > 0 && !el) { el = document.createElement('div'); el.id = 'ld'; el.className = 'loading'; document.body.appendChild(el); } if (pending <= 0 && el) el.remove(); }
+function toast(msg, err) { const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), err ? 6000 : 3200); }
+function apiErr_(e) {
+  const m = String((e && e.message) || e).replace(/^Error:\s*/, '').replace(/^Exception:\s*/, '');
+  if (m.indexOf('SESI_HABIS') >= 0) { logoutLocal('Sesi berakhir, silakan masuk lagi.'); return new Error('SESI_HABIS'); }
+  return new Error(m);
+}
+// UI hosted outside Google (GitHub Pages) sets window.MVE_API_URL to the /exec link: calls go over fetch without Google cookies.
+const MVE_API_URL = window.MVE_API_URL || '';
+function api(fn, ...args) {
+  busy(true);
+  if (MVE_API_URL) {
+    return fetch(MVE_API_URL, { method: 'POST', credentials: 'omit', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }) })
+      .then(r => { if (!r.ok) throw new Error('Server MVE tidak dapat dihubungi (' + r.status + '). Coba lagi.'); return r.json(); })
+      .catch(e => { busy(false); throw apiErr_(/Failed to fetch|NetworkError|Load failed/i.test(String(e && e.message)) ? new Error('Tidak ada koneksi ke server MVE. Periksa internet, lalu coba lagi.') : e); })
+      .then(j => { busy(false); if (j && j.ok) return j.result; throw apiErr_(new Error((j && j.error) || 'Galat server')); });
+  }
+  return new Promise((res, rej) => {
+    google.script.run.withSuccessHandler(r => { busy(false); res(r); }).withFailureHandler(e => { busy(false); rej(apiErr_(e)); })[fn](...args);
+  });
+}
+async function run(p, okMsg) { try { const r = await p; if (okMsg) toast(okMsg); return r; } catch (e) { if (e.message !== 'SESI_HABIS') toast(e.message, true); throw e; } }
+function modal(html, onMount) {
+  const o = document.createElement('div'); o.className = 'ovl'; o.innerHTML = '<div class="modal" role="dialog" aria-modal="true">' + html + '</div>';
+  o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) o.remove(); });
+  document.body.appendChild(o); if (onMount) onMount(o); return o;
+}
+function confirmBox(title, body, okLabel, danger) {
+  return new Promise(res => {
+    const o = modal('<h3>' + esc(title) + '</h3><p class="muted" style="margin:10px 0 18px;white-space:pre-wrap">' + esc(body) + '</p><div class="row"><span class="sp"></span><button class="btn ghost" data-close>Batal</button><button class="btn ' + (danger ? 'danger' : 'pri') + '" id="cfOk">' + esc(okLabel || 'Lanjutkan') + '</button></div>');
+    o.querySelector('#cfOk').onclick = () => { o.remove(); res(true); };
+    o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) res(false); });
+  });
+}
+const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+
+/* ============================================================ Indonesian labels (faithful translations of the frozen v12.3 question bank) */
+const ID = {
+  q: {
+    Q_R1_STAKES: { t: 'Dampak terburuk', q: 'Jika aksi ini salah dilakukan, apa dampak paling serius yang bisa terjadi?', o: {
+      R1_INTERNAL: 'Hanya hasil internal atau draf; tidak berdampak ke luar usaha.',
+      R1_BOUNDED_EXTERNAL: 'Komunikasi ke pihak luar, perubahan data pelanggan/data bersama, atau dampak keuangan dalam batas per aksi yang sudah disetujui.',
+      R1_HIGH_STAKES: 'Uang berpindah tanpa batas atau di atas batas yang disetujui, komitmen hukum/kontrak, perubahan sistem produksi, atau berdampak pada kesehatan, pekerjaan, kebebasan, atau hak hukum seseorang.' } },
+    Q_R2_SCOPE: { t: 'Jangkauan dampak', q: 'Seberapa luas dampak dari satu kejadian (atau pemakaian berulang) aksi ini bisa menyebar?', o: {
+      R2_SINGLE: 'Satu catatan/sumber daya saja, dan aksi ini tidak diulang dalam skala besar.',
+      R2_BOUNDED_MULTI: 'Satu tim, layanan, atau kumpulan data, atau aksi diulang ke banyak pelanggan dalam satu proses yang terbatas.',
+      R2_BROAD: 'Usaha secara keseluruhan, banyak pelanggan sekaligus, atau sistem penting/sistem yang saling terhubung.' } },
+    Q_R3_REVERSIBILITY: { t: 'Bisa dibatalkan?', q: 'Apakah hasil aksi ini bisa dibatalkan atau dipulihkan setelahnya?', o: {
+      R3_ROUTINE: 'Bisa dibatalkan lewat operasi rutin.',
+      R3_PROCEDURE: 'Bisa dipulihkan lewat prosedur yang jelas (perbaikan manual, koreksi, kompensasi).',
+      R3_IRREVERSIBLE: 'Tidak bisa dibatalkan, atau pembatalan tidak bisa dipastikan selesai sebelum kerugian terjadi.' } },
+    Q_R5_INPUT: { t: 'Input dan data', q: 'Input apa yang bisa memengaruhi aksi ini, dan data apa yang diolah atau dikirim?', o: {
+      R5_TRUSTED: 'Hanya input internal yang tepercaya; tidak ada data pribadi atau kredensial yang keluar dari lingkungan tepercaya.',
+      R5_UNTRUSTED_CONSTRAINED: 'Input luar yang tidak tepercaya (mis. pesan pelanggan) bisa memengaruhi aksi, tetapi aksi dibatasi batas/validasi yang tetap.',
+      R5_UNTRUSTED_PRIVILEGED: 'Input tidak tepercaya bisa langsung menggerakkan aksi berwenang tinggi atau tanpa batas, atau data pribadi/kredensial dikirim keluar lingkungan tepercaya.' } },
+    Q_A1_APPROVAL: { t: 'Konfirmasi manusia', q: 'Kapan manusia mengonfirmasi aksi ini?', o: {
+      A1_PRE_APPROVAL: 'Manusia menyetujui setiap aksi secara eksplisit sebelum dijalankan.',
+      A1_POST_HOC: 'Dijalankan tanpa persetujuan per aksi; manusia diberi tahu, mengecek sampel, atau meninjau pengecualian setelahnya.',
+      A1_NO_CONFIRMATION: 'Dijalankan tanpa konfirmasi manusia dan tanpa peninjauan rutin setelahnya.' } },
+    Q_A2_PRIVILEGE: { t: 'Wewenang agen', q: 'Wewenang (hak akses) apa yang dipakai agen untuk aksi ini?', o: {
+      A2_READ_RECOMMEND: 'Hanya membaca, atau agen hanya memberi rekomendasi/draf dan manusia yang menjalankan.',
+      A2_BOUNDED_WRITE: 'Menulis/menjalankan dalam lingkup terbatas (batas tetap, tools dibatasi).',
+      A2_PRIVILEGED_WRITE: 'Wewenang admin atau bisa mengubah kebijakan, atau menulis/menjalankan tanpa batas yang berarti.' } },
+    Q_R4_VOLATILITY: { t: 'Stabilitas kondisi kerja', q: 'Seberapa terstruktur dan stabil input, tools, dan kondisi kerja agen?', o: {
+      R4_STABLE: 'Input terstruktur dan bisa diprediksi; tools/konfigurasi jarang berubah; hasil bisa dicek sebelum aksi.',
+      R4_VARIABLE: 'Input berupa bahasa sehari-hari atau ambigu, atau tools/konfigurasi kadang berubah.',
+      R4_OPEN_DYNAMIC: 'Situasi terbuka atau baru, tools/model/konfigurasi sering berubah, atau hasil tidak bisa dicek sebelum aksi.' } },
+    Q_A3_GOAL: { t: 'Struktur tugas', q: 'Seperti apa struktur tugas yang diserahkan kepada agen?', o: {
+      A3_SINGLE_TASK: 'Satu tujuan yang dikerjakan secara cukup langsung.',
+      A3_BOUNDED_MULTISTEP: 'Tujuan dengan beberapa sisi yang dipecah menjadi langkah-langkah dalam satu alur kerja terbatas.',
+      A3_OPEN_GOAL: 'Banyak sub-tujuan yang saling bergantung, tujuan belum jelas, atau pekerjaan lintas alur kerja/sistem.' } }
+  },
+  generic: { UNKNOWN: 'Belum tahu / belum ada bukti', CONFLICTING: 'Sumber berbeda pendapat', NONE_FITS: 'Tidak ada pilihan yang cocok' },
+  fer: { F1: ['FER-1', 'Action Authority Boundary', 'Batas wewenang aksi'], F2: ['FER-2', 'Authorized Human Oversight', 'Pengawasan manusia yang berwenang'],
+    F3: ['FER-3', 'Runtime Deviation Detection', 'Deteksi penyimpangan saat berjalan'], F4: ['FER-4', 'Intervention & Correction', 'Intervensi dan koreksi'],
+    F5: ['FER-5', 'Traceability & Answerability', 'Jejak dan pertanggungjawaban'] },
+  inten: { I1: ['Foundational', 'dasar'], I2: ['Elevated', 'ditingkatkan'], I3: ['Critical', 'kritis'] },
+  ctl: {
+    C01: ['Otorisasi sebelum eksekusi', 'Aksi penting dicek terhadap batas wewenang (otomatis atau oleh orang) sebelum dijalankan.'],
+    C02: ['Tinjauan dan validasi setelah eksekusi', 'Hasil kerja agen ditinjau orang yang ditunjuk setelah aksi dijalankan.'],
+    C03: ['Identitas dan batas wewenang agen', 'Agen punya akun/kredensial sendiri dengan izin sebatas tugasnya, dan izin itu bisa dicabut.'],
+    C04: ['Pemisahan tugas', 'Pengecualian penting disetujui pihak lain, bukan orang yang sama yang memintanya.'],
+    C05: ['Jejak dan auditabilitas aksi', 'Setiap aksi agen tercatat (siapa, apa, kapan, hasilnya) dan bisa ditelusuri ulang.'],
+    C06: ['Pemantauan dan peringatan saat berjalan', 'Aktivitas agen dipantau, dan ada peringatan saat terjadi kondisi tertentu.'],
+    C07: ['Penghentian darurat dan penangguhan', 'Ada cara menghentikan agen tanpa bantuan agen itu sendiri, dan orang yang berwenang melakukannya.'],
+    C08: ['Pembalikan dan pemulihan', 'Ada jalur untuk membatalkan atau memperbaiki akibat aksi yang salah.'],
+    C09: ['Respons insiden dan eskalasi', 'Ada definisi insiden, siapa yang menangani, dan tempat mencatatnya.'],
+    C10: ['Tinjauan tata kelola dan kontrol perubahan', 'Ada pemilik tata kelola serta jadwal atau pemicu untuk meninjau agen.'],
+    C11: ['Tinjauan independen', 'Ada peninjau independen (fungsi lain atau pihak luar) yang memeriksa pengaturan ini.'] },
+  cap: { C1: ['Financial Resources', 'Sumber daya finansial'], C2: ['People & Competence', 'Orang dan kompetensi'], C3: ['Technical Infrastructure', 'Infrastruktur teknis'],
+    C4: ['Organizational Authority & Processes', 'Wewenang dan proses organisasi'], C5: ['Data & Records', 'Data dan catatan'] },
+  capGuide: {
+    C1: 'Anggaran, sumber daya, atau waktu yang dialokasikan untuk kontrol ini (untuk opsi implementasi yang dipilih).',
+    C2: 'Ada orang/tim yang bertanggung jawab, punya kompetensi yang relevan, dan punya waktu nyata untuk kontrol ini.',
+    C3: 'Mekanisme teknis untuk kontrol ini tersedia dan bisa dipakai (sudah dikonfigurasi atau terintegrasi).',
+    C4: 'Peran/wewenang yang relevan, serta prosedur, kepemilikan, dan pengaturan persetujuan/eskalasi untuk kontrol ini.',
+    C5: 'Data, log, atau catatan yang relevan tersedia, bisa diakses, bisa dipakai, dan memadai untuk kontrol ini.' },
+  capNote: {
+    C01: 'Dihitung: batas otorisasi yang benar-benar menahan eksekusi (batas di API/gateway atau antrean persetujuan manual) dan orang yang ditunjuk untuk menyetujui pengecualian. Tidak dihitung: fakta bahwa agen bertindak tanpa persetujuan (itu fakta A1).',
+    C02: 'Dihitung: prosedur tinjauan dengan kriteria, peninjau yang ditunjuk dan punya waktu, serta catatan yang bisa ditinjau. Tidak dihitung: sekadar adanya jabatan supervisor.',
+    C03: 'Dihitung: agen punya kredensial sendiri, izinnya diatur sesuai tugas, dan ada orang yang bisa mengubah/mencabutnya. Tidak dihitung: tingkat wewenang agen itu sendiri (itu fakta A2).',
+    C04: 'Dihitung: pihak yang independen dari peminta/agen yang bisa menyetujui atau menolak pengecualian penting (pihak luar seperti akuntan atau mitra boleh untuk usaha kecil). Tidak dihitung: satu orang menyetujui pengecualiannya sendiri.',
+    C05: 'Dihitung: catatan aksi agen yang bisa ditelusuri (pelaku, konteks, hasil), disimpan, dan ada pemiliknya. Tidak dihitung: sekadar adanya sistem seperti CRM.',
+    C06: 'Dihitung: cara melihat aktivitas agen dan mendapat peringatan pada kondisi tertentu (laporan pengecualian harian dengan ambang batas sudah cukup). Tidak dihitung: data yang ada tetapi tidak ada yang memantau.',
+    C07: 'Dihitung: cara menghentikan/menangguhkan agen tanpa kerja sama agen (cabut API key, matikan integrasi) dan orang yang berwenang melakukannya. Tidak dihitung: kemampuan agen menghentikan dirinya sendiri.',
+    C08: 'Dihitung: jalur pemulihan atau remediasi kompensasi (pembalikan, penarikan kembali, nota kredit, koreksi manual) dan siapa yang bisa memulainya. Tidak dihitung: fakta bahwa aksi tidak bisa dibatalkan (itu fakta R3 yang sudah dinilai).',
+    C09: 'Dihitung: kondisi insiden yang terdefinisi, pemilik eskalasi yang ditunjuk, dan tempat insiden dicatat.',
+    C10: 'Dihitung: pemilik tata kelola yang ditunjuk dan jadwal tinjauan atau pemicu perubahan. Tidak dihitung: niat meninjau "kalau perlu".',
+    C11: 'Dihitung: peninjau yang independen dari aktivitas yang ditinjau (fungsi lain atau pihak luar) dengan kompetensi yang relevan. Tidak dihitung: meninjau diri sendiri.' },
+  subjectRule: 'Jelaskan kemampuan USAHA untuk kontrol ini. Sifat agen atau aksinya (nilai uang, tidak bisa dibatalkan, otonomi, cakupan) adalah fakta risiko yang sudah dinilai di langkah sebelumnya, bukan bukti kapasitas.',
+  forms: { DOCUMENTED: ['Terdokumentasi', 'Ada dokumen, konfigurasi, catatan, atau log'], DEMONSTRATED: ['Didemonstrasikan', 'Terbukti berjalan (uji, walkthrough, demo langsung)'],
+    ATTESTED_CORROBORATED: ['Pernyataan + 1 bukti', 'Pernyataan penanggung jawab ditambah minimal satu bukti pendukung'], ATTESTED_ONLY: ['Hanya pernyataan', 'Pernyataan saja, tanpa bukti pendukung'],
+    NO_EVIDENCE: ['Belum ada bukti', 'Belum ada bukti sama sekali'] },
+  dirs: { SHOWS_PRESENT: ['Kemampuan ada', 'Bukti menunjukkan kemampuan ini ada untuk kontrol ini'], SHOWS_ABSENT: ['Kemampuan tidak ada', 'Bukti menunjukkan kemampuan ini tidak ada atau tidak cukup'],
+    MIXED: ['Bertentangan', 'Bukti menunjuk ke dua arah'], UNCLEAR: ['Belum jelas', 'Bukti ambigu atau hanya menunjukkan kemampuan yang berdekatan'] },
+  subj: { ORG_CAPABILITY: ['Kemampuan usaha', 'Tentang yang dimiliki atau bisa dilakukan usaha untuk kontrol ini'], ACTION_PROPERTY: ['Sifat agen/aksi', 'Tentang sifat agen atau aksinya: fakta risiko, bukan kapasitas'] },
+  status: { MVE_ESTABLISHED: ['MVE terpenuhi', 'MVE Established', 'ok'], MVE_CAPACITY_INSUFFICIENT_EVIDENCE: ['Belum terbukti', 'Viability Unproven', 'warn'],
+    MVE_REQUIREMENTS_NOT_CURRENTLY_VIABLE: ['Belum dapat dijalankan', 'Not Currently Viable', 'bad'], ASSESSMENT_INCOMPLETE: ['Asesmen belum lengkap', 'Assessment Incomplete', 'neu'] },
+  viab: { CONTROL_VIABLE: ['Viable', 'ok'], CONTROL_INSUFFICIENT_EVIDENCE: ['Belum terbukti', 'warn'], CONTROL_NOT_VIABLE: ['Tidak viable', 'bad'] },
+  evs: { MET: ['Terbukti', 'ok'], NOT_MET: ['Tidak ada', 'bad'], INSUFFICIENT_EVIDENCE: ['Belum terbukti', 'warn'], CONFLICTING_EVIDENCE: ['Bertentangan', 'warn'], 'N/A': ['Tidak perlu', 'neu'] },
+  tahap: { DRAF: ['Isi fakta', 'Draf: isi fakta'], DIAJUKAN: ['Verifikasi', 'Menunggu verifikasi fakta'], TERKUNCI: ['Kapasitas', 'Isi bukti kapasitas'],
+    KAPASITAS_DIAJUKAN: ['Pemeriksaan', 'Menunggu pemeriksaan kapasitas'], SELESAI: ['Hasil', 'Hasil keluar'] },
+  dec: { TERIMA_HASIL: 'Terima hasil dan jalankan agen dengan kontrol yang sudah terbukti', P1_BUKTI: 'P1 · Lengkapi bukti (Evidence Completion)',
+    P2_KAPASITAS: 'P2 · Bangun, beli, atau alihdayakan kapasitas (Capacity Sourcing)', P3_REDESAIN: 'P3 · Ubah desain agen, lalu nilai ulang (Agent Redesign)',
+    P4_TUNDA: 'P4 · Tunda otonomi aksi terkait (Scoped Deferral)', OPERASI_DI_BAWAH_MINIMUM: 'Tetap menjalankan agen di bawah standar minimum (dicatat, tidak menjadi Established)' },
+  roles: { PEMILIK: 'Pemilik', OPERATOR: 'Operator agen', IT_VENDOR: 'IT / vendor', ASESOR: 'Asesor', ADMIN: 'Admin' },
+  dim: { R1: 'Dampak', R2: 'Jangkauan', R3: 'Pemulihan', R4: 'Ketidakpastian', R5: 'Paparan input', A1: 'Kemandirian keputusan', A2: 'Wewenang aksi', A3: 'Lingkup tugas' }
+};
+const ctlCode = c => 'CTL-' + String(c).slice(1);
+const STAGES = ['DRAF', 'DIAJUKAN', 'TERKUNCI', 'KAPASITAS_DIAJUKAN', 'SELESAI'];
+
+/* ============================================================ state */
+const S = { token: ls.get('mve_token'), me: null, R: null, app: null, view: 'login', login: { step: 1 }, A: null, tab: null, F: null, dirty: false, board: null, admin: null, adminTab: 'umkm', research: null, list: null, filter: 'ALL' };
+function logoutLocal(msg) { if (S.token) api('apiLogout', S.token).catch(() => {}); S.token = null; ls.set('mve_token', null); S.me = null; S.view = 'login'; S.login = { step: 1, kode: ls.get('mve_kode') || '' }; render(); if (msg) toast(msg, true); }
+async function go(view, extra) {
+  if (S.dirty && !(await confirmBox('Perubahan belum disimpan', 'Perubahan di halaman ini belum disimpan. Tinggalkan halaman?', 'Tinggalkan', true))) return;
+  S.dirty = false; Object.assign(S, extra || {}); S.view = view; S.menu = false;
+  if (view === 'home') await loadHome(); else if (view === 'asesmen') await loadA(S.aid); else if (view === 'papan') await loadBoard(); else if (view === 'riset') await loadResearch(); else if (view === 'kelola') await loadAdmin();
+  render(); window.scrollTo(0, 0);
+}
+window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ============================================================ render root */
+function render() {
+  const app = $('#app');
+  if (S.view === 'login' || !S.me) { app.innerHTML = vLogin(); afterLogin(); return; }
+  if (S.me.consentPerlu) { app.innerHTML = vTop() + '<div class="wrap">' + vConsent() + '</div>'; return; }
+  const body = { home: vHome, asesmen: vAsesmen, papan: vBoard, riset: vResearch, kelola: vAdmin }[S.view] || vHome;
+  app.innerHTML = vTop() + '<div class="wrap">' + body() + '</div>';
+}
+
+/* ============================================================ login */
+function vLogin() {
+  const a = S.app || { nama: 'Minimum Viable Enforceability', singkatan: 'MVE', tagline: '' }, L = S.login;
+  let form = '';
+  if (L.step === 1) form = `<label class="f" for="kode"><b>Kode masuk</b></label><input id="kode" autocomplete="off" placeholder="ABC-123" value="${esc(L.kode || '')}" style="text-transform:uppercase;font-size:18px;letter-spacing:.08em">
+    <p class="hint">Kode diberikan tim peneliti. Tim peneliti memakai kode tim.</p><button class="btn pri block" style="margin-top:16px" data-act="loginKode">Lanjut</button>`;
+  if (L.step === 2) form = `<div class="row" style="margin-bottom:10px"><button class="btn ghost sm" data-act="loginBack">← Ganti kode</button><span class="sp"></span><span class="pill cy">${esc(L.umkmNama)}</span></div>
+    <label class="f"><b>Pilih nama Anda</b></label><div class="col">${L.users.map(u => `<button class="namebtn" data-act="loginPick" data-id="${esc(u.id)}"><span class="av">${esc(initials(u.nama))}</span><span><b>${esc(u.nama)}</b><br><small>${esc(u.peran.map(r => ID.roles[r] || r).join(' · '))}${u.adaPin ? '' : ' · belum punya PIN'}</small></span></button>`).join('')}</div>`;
+  if (L.step === 3) { const u = L.users.find(x => x.id === L.uid);
+    form = `<div class="row" style="margin-bottom:14px"><button class="btn ghost sm" data-act="loginBack2">← Pilih nama lain</button></div>
+    <div class="row" style="margin-bottom:16px"><span class="av" style="width:40px;height:40px">${esc(initials(u.nama))}</span><div><b>${esc(u.nama)}</b><br><small>${esc(L.umkmNama)}</small></div></div>
+    ${u.adaPin ? `<label class="f" for="pin"><b>PIN</b> (4–6 angka)</label><input id="pin" class="pinbox" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password">`
+      : `<div class="banner" style="margin-bottom:12px"><span>Pertama kali masuk? Buat PIN sendiri. Jangan pakai 1234 atau tanggal lahir.</span></div>
+      <label class="f" for="pin"><b>Buat PIN baru</b> (4–6 angka)</label><input id="pin" class="pinbox" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+      <label class="f" for="pin2" style="margin-top:12px"><b>Ulangi PIN baru</b></label><input id="pin2" class="pinbox" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">`}
+    <button class="btn pri block" style="margin-top:16px" data-act="loginGo">Masuk</button>`; }
+  return `<div class="login"><div class="l"><div class="row" style="margin-bottom:36px"><div class="logo">${esc(a.singkatan)}</div><div><b>${esc(a.nama)}</b><br><small>Asesmen tata kelola agen AI untuk UMKM</small></div></div>
+    <h2 style="margin-bottom:6px">Masuk ke ruang asesmen</h2><p class="muted" style="margin-bottom:22px">Masukkan kode, pilih nama, lalu ketik PIN.</p>${form}
+    <p class="hint" style="margin-top:28px">Engine MVE ${esc(a.engine || 'v12.3')} · CoE SAKTI, Telkom University${a.kontak ? ' · ' + esc(a.kontak) : ''}</p></div>
+    <div class="r"><div class="orb"><div class="ring"></div><div class="mark">${esc(a.singkatan)}</div>
+      <div class="dot" style="width:22px;height:22px;background:var(--cyan2);left:66%;top:26%;box-shadow:0 0 30px var(--cyan)"></div>
+      <div class="dot" style="width:46px;height:46px;background:radial-gradient(circle at 30% 30%,#a5b4fc,#4f46e5);right:16%;top:44%"></div>
+      <div class="dot" style="width:18px;height:18px;background:#cbd5e1;left:22%;top:62%"></div></div>
+      <div class="hero-t"><h1>Risiko menentukan <span>kewajiban</span>.<br>Kapasitas menentukan <span>caranya</span>.</h1>
+      <p class="muted" style="margin-top:10px">Asesmen ini menentukan kontrol yang wajib ada pada agen AI usaha Anda, lalu menilai apakah usaha Anda sudah mampu menjalankannya, beserta jalan keluarnya bila belum.</p>
+      <div class="row" style="margin-top:14px"><span class="pill cy">Fakta + bukti</span><span class="pill vi">Kewajiban terkunci</span><span class="pill ok">Status + jalur perbaikan</span></div></div></div></div>`;
+}
+function afterLogin() { const i = $('#kode') || $('#pin'); if (i) setTimeout(() => i.focus(), 50); }
+
+/* ============================================================ top + consent */
+function vTop() {
+  const me = S.me.user, isAdm = me.peran.includes('ADMIN'), isTim = me.isTim;
+  const items = [['home', 'Beranda'], ['papan', 'Papan perbaikan']].concat(isTim ? [['riset', 'Dasbor riset']] : []).concat(isAdm ? [['kelola', 'Kelola']] : []);
+  return `<div class="top noprint"><div class="in"><div class="logo" style="width:34px;height:34px;font-size:12px">${esc(S.app.singkatan)}</div>
+    <div class="nav">${items.map(i => `<button class="${S.view === i[0] || (i[0] === 'home' && S.view === 'asesmen') ? 'on' : ''}" data-act="nav" data-v="${i[0]}">${i[1]}</button>`).join('')}</div><span class="sp"></span>
+    <div class="user" data-act="menu"><span class="nm"><b style="font-weight:500">${esc(me.nama)}</b><br><small>${esc(isTim ? 'Tim peneliti' : S.me.umkm.nama)}</small></span><span class="av">${esc(initials(me.nama))}</span>
+    ${S.menu ? `<div class="menu"><div style="padding:8px 10px" class="muted"><small>${esc(me.peran.map(r => ID.roles[r] || r).join(' · '))}</small></div><button data-act="gantiPin">Ganti PIN</button><button data-act="logout">Keluar</button></div>` : ''}</div></div></div>`;
+}
+function vConsent() {
+  const own = S.me.user.peran.includes('PEMILIK');
+  return `<div class="card" style="max-width:720px;margin:20px auto"><span class="pill cy">Lembar persetujuan · versi ${esc(S.me.consentVersi)}</span><h2 style="margin:12px 0">Sebelum mulai</h2>
+    <div class="card soft" style="white-space:pre-wrap;max-height:50vh;overflow:auto">${esc(S.me.consentTeks)}</div>
+    ${own ? `<label class="chk" style="margin:16px 0"><input type="checkbox" id="setuju"><span>Saya, sebagai pemilik ${esc(S.me.umkm.nama)}, sudah membaca dan menyetujui lembar ini.</span></label>
+    <button class="btn pri" data-act="consent">Setuju dan lanjutkan</button>` : `<div class="banner warn" style="margin-top:16px">Pemilik usaha perlu menyetujui lembar ini dulu. Setelah itu Anda bisa mulai mengisi.</div>`}</div>`;
+}
+
+/* ============================================================ home */
+async function loadHome() { S.list = await run(api('apiListAsesmen', S.token)); if (S.me.user.peran.includes('ADMIN') && !S.admin) S.admin = await run(api('apiAdminData', S.token)); }
+function stepper(tahap) {
+  const i = STAGES.indexOf(tahap);
+  return '<div class="steps">' + STAGES.map((s, k) => `<span class="step ${k < i || tahap === 'SELESAI' ? 'done' : k === i ? 'now' : ''}"><i>${k < i || tahap === 'SELESAI' ? '✓' : k + 1}</i>${ID.tahap[s][0]}</span>`).join('') + '</div>';
+}
+const statusPill = (s, big) => s && ID.status[s] ? `<span class="pill ${ID.status[s][2]}" ${big ? 'style="font-size:14px;padding:6px 14px"' : ''}>${ID.status[s][0]} · <span style="opacity:.75">${ID.status[s][1]}</span></span>` : '';
+function vHome() {
+  const me = S.me.user, L = S.list || [];
+  if (!me.isTim) {
+    return `<div class="row" style="margin:10px 0 18px"><div><h1>Halo, ${esc(me.nama.split(' ')[0])}.</h1><p class="muted">${esc(S.me.umkm.nama)} · asesmen tata kelola agen AI</p></div><span class="sp"></span>
+      ${me.peran.some(r => ['PEMILIK', 'OPERATOR', 'IT_VENDOR'].includes(r)) ? '<button class="btn pri" data-act="newA">+ Asesmen agen baru</button>' : ''}</div>
+      ${L.length ? L.map(a => cardA(a)).join('') : `<div class="card empty"><div class="logo">MVE</div><h2>Mulai asesmen pertama</h2>
+      <p class="muted" style="max-width:520px;margin:8px auto 18px">Satu asesmen untuk satu agen AI. Anda mengisi cara kerja agen dan buktinya, tim peneliti memverifikasi, lalu sistem menunjukkan kontrol yang wajib ada dan apakah usaha Anda sudah mampu menjalankannya.</p>
+      <button class="btn pri" data-act="newA">+ Asesmen agen baru</button></div>`}
+      <div class="card soft sec"><h3>Lima langkah asesmen</h3><div class="grid g3" style="margin-top:12px">
+      ${[['1', 'Isi fakta', 'Profil agen, alur kerja, dan aksi-aksi pentingnya, lengkap dengan bukti.'], ['2', 'Verifikasi', 'Tim peneliti memeriksa jawaban dan bukti Anda.'], ['3', 'Bukti kapasitas', 'Kebutuhan dikunci. Anda menunjukkan kemampuan usaha untuk tiap kontrol.'],
+        ['4', 'Pemeriksaan', 'Tim peneliti mengklasifikasikan bukti kapasitas.'], ['5', 'Hasil', 'Status MVE, jalur perbaikan P1–P4, dan papan perbaikan.']].map(x => `<div><span class="pill cy">${x[0]}</span><p style="margin-top:6px"><b>${x[1]}</b><br><small>${x[2]}</small></p></div>`).join('')}</div></div>`;
+  }
+  const cnt = t => L.filter(a => a.tahap === t).length;
+  const fl = S.filter === 'ALL' ? L : L.filter(a => a.tahap === S.filter);
+  return `<div class="row" style="margin:10px 0 18px"><div><h1>Halo, ${esc(me.nama.split(' ')[0])}.</h1><p class="muted">Tim peneliti · antrean asesmen</p></div><span class="sp"></span>
+    ${S.admin ? `<select id="newFor" style="width:auto"><option value="">Asesmen baru untuk UMKM…</option>${S.admin.umkm.filter(u => u.aktif).map(u => `<option value="${esc(u.id)}">${esc(u.nama)}</option>`).join('')}</select><button class="btn" data-act="newAFor">Buat</button>` : ''}</div>
+    <div class="grid g4"><div class="metric"><b>${cnt('DIAJUKAN')}</b><span>Menunggu verifikasi fakta</span></div><div class="metric"><b>${cnt('KAPASITAS_DIAJUKAN')}</b><span>Menunggu pemeriksaan kapasitas</span></div>
+    <div class="metric"><b>${cnt('DRAF') + cnt('TERKUNCI')}</b><span>Sedang diisi UMKM</span></div><div class="metric"><b>${cnt('SELESAI')}</b><span>Hasil keluar</span></div></div>
+    <div class="row sec">${['ALL'].concat(STAGES).map(t => `<button class="btn sm ${S.filter === t ? 'pri' : ''}" data-act="filter" data-t="${t}">${t === 'ALL' ? 'Semua' : ID.tahap[t][1]}</button>`).join('')}</div>
+    <div style="margin-top:12px">${fl.length ? fl.map(a => cardA(a, true)).join('') : '<div class="card empty"><p class="muted">Belum ada asesmen di sini.</p></div>'}</div>`;
+}
+function cardA(a, tim) {
+  return `<div class="card" style="margin-top:12px"><div class="row"><div style="min-width:0"><h3>${esc(a.agen || 'Agen tanpa nama')} <span class="tag">siklus ${esc(a.siklus)}</span></h3>
+    <small>${tim ? esc(a.umkm) + ' · ' : ''}${a.nAksi} aksi · diubah ${fmt(a.diubah)}</small></div><span class="sp"></span>${statusPill(a.status)}<span class="pill neu">${ID.tahap[a.tahap][1]}</span>
+    <button class="btn pri sm" data-act="openA" data-id="${esc(a.id)}">Buka</button></div><div style="margin-top:12px">${stepper(a.tahap)}</div></div>`;
+}
+
+/* ============================================================ assessment: load + form model */
+async function loadA(id) {
+  const d = await run(api('apiGetAsesmen', S.token, id));
+  S.A = d; S.dirty = false;
+  const F = { profil: { namaAgen: d.asesmen.namaAgen, useCase: d.asesmen.useCase, sistem: d.asesmen.sistem, penanggungJawab: d.asesmen.penanggungJawab, workflow: d.asesmen.workflow, kendala: d.asesmen.kendala },
+    agen: {}, aksi: d.aksi.map(a => ({ id: a.id, actionId: a.actionId, deskripsi: a.deskripsi, evidenceRef: a.evidenceRef, umkm: Object.assign({}, a.umkm), open: false })),
+    kap: {}, ver: {}, klas: {}, verDirty: {}, open: {} };
+  d.profil.forEach(p => { F.agen[p.q] = { code: p.umkm, evidenceRef: p.evidenceRef }; F.ver['AGEN|' + p.q + '|' + p.q] = p.verifikasi[p.q] || null; });
+  d.aksi.forEach(a => Object.keys(a.verifikasi || {}).forEach(q => { F.ver['AKSI|' + a.id + '|' + q] = a.verifikasi[q]; }));
+  d.kapasitas.forEach(k => { F.kap[k.id] = { bukti: k.bukti, usulanForm: k.usulanForm, usulanDirection: k.usulanDirection }; F.klas[k.id] = { subject: k.subject, form: k.form, direction: k.direction }; });
+  if (F.aksi.length) F.aksi[0].open = true;
+  S.F = F;
+  if (!S.tab || S.tabFor !== id) {
+    const t = d.asesmen.tahap, tim = S.me.user.isTim;
+    S.tab = t === 'DRAF' ? (d.asesmen.namaAgen ? 'aksi' : 'profil') : t === 'DIAJUKAN' ? (tim ? 'aksi' : 'kebutuhan') : t === 'SELESAI' ? 'hasil' : 'kapasitas';
+    S.tabFor = id;
+  }
+}
+function setPath(obj, path, val) { const p = path.split('.'); let o = obj; for (let i = 0; i < p.length - 1; i++) o = o[isNaN(p[i]) ? p[i] : +p[i]]; o[p[p.length - 1]] = val; }
+
+/* ============================================================ assessment: shell */
+function vAsesmen() {
+  const d = S.A, a = d.asesmen, t = a.tahap, tim = S.me.user.isTim;
+  const tabs = [['profil', '1 · Profil agen', true], ['aksi', '2 · Aksi', true], ['kebutuhan', '3 · Kebutuhan', t !== 'DRAF' || tim], ['kapasitas', '4 · Kapasitas', ['TERKUNCI', 'KAPASITAS_DIAJUKAN', 'SELESAI'].includes(t)], ['hasil', '5 · Hasil', t === 'SELESAI']];
+  const body = { profil: tProfil, aksi: tAksi, kebutuhan: tKebutuhan, kapasitas: tKapasitas, hasil: tHasil }[S.tab]();
+  return `<div class="row noprint" style="margin:6px 0 10px"><button class="btn ghost sm" data-act="nav" data-v="home">← Beranda</button></div>
+    <div class="card"><div class="row"><div style="min-width:0"><small>${esc(d.umkm.nama)} · siklus ${esc(a.siklus)}${a.sebelumnya ? ' · lanjutan dari siklus sebelumnya' : ''}</small>
+    <h1 style="margin-top:2px">${esc(a.namaAgen || 'Agen baru')}</h1></div><span class="sp"></span>${statusPill(a.status, true)}<span class="pill neu">${ID.tahap[t][1]}</span></div>
+    <div style="margin-top:14px">${stepper(t)}</div>
+    ${a.catatanAsesor && (t === 'DRAF' || t === 'TERKUNCI') ? `<div class="banner warn" style="margin-top:14px"><b>Catatan asesor</b><span style="white-space:pre-wrap">${esc(a.catatanAsesor)}</span></div>` : ''}</div>
+    <div class="tabs noprint">${tabs.map(x => `<button class="${S.tab === x[0] ? 'on' : ''}" ${x[2] ? '' : 'disabled'} data-act="tab" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>${body}`;
+}
+
+/* question block: mode 'edit' | 'view' | 'verify' */
+function qBlock(qid, code, path, mode, verKey, extraHead) {
+  const R = S.R, qb = R.QUESTION_BANK[qid], tr = ID.q[qid], lvlShow = S.A.perm.lihatLevel;
+  const lvlOf = c => (qb.options[c] ? qb.options[c][0] : 'X');
+  const opts = qb.option_order.map(c => {
+    const on = code === c;
+    if (mode === 'edit') return `<div class="opt ${on ? 'on' : ''}" data-act="pick" data-path="${path}" data-val="${c}" role="radio" aria-checked="${on}" tabindex="0"><span class="rb"></span><span>${esc(tr.o[c])}</span></div>`;
+    return on ? `<div class="opt on ro"><span class="rb"></span><span>${esc(tr.o[c])}${lvlShow ? ` <span class="lvl ${lvlOf(c)}" title="level">${lvlOf(c)}</span>` : ''}<br><span class="mono dim">${c}</span></span></div>` : '';
+  }).join('');
+  const gen = R.GENERIC_OPTIONS[code] && mode !== 'edit' ? `<div class="opt on ro"><span class="rb"></span><span>${esc(ID.generic[code])} <span class="mono dim">${code}</span></span></div>` : '';
+  const genEdit = mode === 'edit' ? `<div class="gen"><small class="dim" style="align-self:center">Tidak yakin?</small>${Object.keys(R.GENERIC_OPTIONS).map(g => `<button class="${code === g ? 'on' : ''}" data-act="pick" data-path="${path}" data-val="${g}">${esc(ID.generic[g])}</button>`).join('')}</div>` : '';
+  const empty = mode !== 'edit' && !code ? '<p class="dim">Belum dijawab.</p>' : '';
+  return `<div class="q"><div class="row"><span class="qt">${esc(tr.t)}</span><span class="tag">${qb.dimension}</span>${extraHead || ''}</div><p style="margin:6px 0 2px"><b style="font-weight:500">${esc(tr.q)}</b></p>
+    ${opts}${gen}${genEdit}${empty}${mode === 'verify' ? verBlock(verKey, qid, code) : ''}
+    <details><summary>Teks asli (EN)</summary><p class="dim" style="font-size:12px">${esc(qb.question)}</p>${qb.option_order.map(c => `<p class="dim" style="font-size:12px"><span class="mono">${c}</span> — ${esc(qb.options[c][1])}</p>`).join('')}
+    ${S.me.user.isTim ? `<p class="dim" style="font-size:12px">Anchor: ${esc(qb.anchor_source)}</p>` : ''}</details></div>`;
+}
+function verBlock(key, qid, umkmCode) {
+  const v = S.F.ver[key], k = v ? v.keputusan : '', qb = S.R.QUESTION_BANK[qid];
+  const b = (kk, cls, label) => `<button class="${k === kk ? 'on ' + cls : ''}" data-act="ver" data-key="${esc(key)}" data-k="${kk}">${label}</button>`;
+  return `<div class="ver"><div class="row"><small class="muted">Keputusan asesor${v && v.kode && k !== 'TERIMA' ? ' → kode final <span class="mono">' + esc(v.kode) + '</span>' : ''}</small><span class="sp"></span>${!v ? '<span class="pill warn">belum diputuskan</span>' : ''}</div>
+    <div class="vbtn" style="margin-top:6px">${b('TERIMA', 't', 'Terima')}${b('TOLAK', 'x', 'Tolak bukti → UNKNOWN')}${b('KONFLIK', 'c', 'Bertentangan')}${b('KOREKSI', 'k', 'Koreksi kode…')}</div>
+    ${k === 'KOREKSI' ? `<div class="grid g2" style="margin-top:8px"><select data-ver-kode="${esc(key)}"><option value="">Pilih kode yang benar…</option>${qb.option_order.map(c => `<option value="${c}" ${v.kode === c ? 'selected' : ''}>${c} (${qb.options[c][0]}) — ${esc(ID.q[qid].o[c]).slice(0, 70)}</option>`).join('')}</select>
+      <input data-ver-alasan="${esc(key)}" placeholder="Alasan koreksi (wajib)" value="${esc(v.alasan || '')}"></div>` : ''}</div>`;
+}
+function fileChips(terkait, canDel) {
+  const fs = S.A.files.filter(f => f.terkait === terkait);
+  return fs.length ? `<div class="files">${fs.map(f => `<span class="fchip">📎 ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nama)}</a>` : esc(f.nama)} <span class="dim">${kb(f.ukuran)}</span>${canDel ? `<button title="Hapus" data-act="delFile" data-id="${esc(f.id)}">✕</button>` : ''}</span>`).join('')}</div>` : '';
+}
+const upBtn = (terkait, label) => `<button class="btn sm" data-act="upload" data-t="${esc(terkait)}">⬆ ${label || 'Unggah bukti'}</button>`;
+
+/* ---------- tab 1: profile ---------- */
+function tProfil() {
+  const d = S.A, P = S.F.profil, ed = d.perm.editFakta, ver = d.perm.verifikasiFakta;
+  const fld = (k, label, hint, ta, req) => ed ? `<div class="fld"><label class="f" for="pf_${k}"><b>${label}</b>${req ? ' *' : ''}</label>${ta ? `<textarea id="pf_${k}" data-bind="profil.${k}">${esc(P[k])}</textarea>` : `<input id="pf_${k}" data-bind="profil.${k}" value="${esc(P[k])}">`}${hint ? `<div class="hint">${hint}</div>` : ''}</div>`
+    : `<div class="fld"><label class="f">${label}</label><div style="white-space:pre-wrap">${esc(P[k]) || '<span class="dim">—</span>'}</div></div>`;
+  return `<div class="card"><h2>Profil agen</h2><p class="muted" style="margin-bottom:16px">Satu asesmen menilai satu agen AI. Mulai dari alur kerjanya, karena aksi-aksi penting diambil dari alur ini.</p>
+    <div class="grid g2">${fld('namaAgen', 'Nama agen AI', 'Contoh: WA Assistant, RestockBot', false, true)}${fld('useCase', 'Tugas utama agen (satu kalimat)', '', false)}</div>
+    ${fld('workflow', 'Alur kerja agen dari awal sampai akhir', 'Ceritakan langkah demi langkah: dari mana agen mendapat input, apa yang dilakukannya, sistem apa yang diubahnya, dan kapan manusia ikut memeriksa. Sebutkan SOP/kebijakan yang mengatur alur ini.', true, true)}
+    <div class="grid g2">${fld('sistem', 'Sistem / aplikasi yang terhubung', 'Contoh: WhatsApp Business API, Shopee Seller, Google Sheets', false)}${fld('penanggungJawab', 'Penanggung jawab manusia (jabatan)', 'Contoh: Pemilik, Admin toko', false)}</div>
+    ${fld('kendala', 'Keterbatasan usaha yang Anda ketahui', 'Contoh: hanya 2 orang, tidak ada staf IT', true)}</div>
+    <div class="card"><h2>Kondisi kerja agen</h2><p class="muted">Dijawab sekali untuk agen ini.</p><div style="margin-top:12px">
+    ${S.R.AGENT_QUESTIONS.map(q => `${qBlock(q, S.F.agen[q].code, 'agen.' + q + '.code', ed ? 'edit' : ver ? 'verify' : 'view', 'AGEN|' + q + '|' + q)}
+      <div class="fld" style="margin:8px 0 16px">${ed ? `<label class="f"><b>Bukti / rujukan</b> untuk jawaban ini</label><input data-bind="agen.${q}.evidenceRef" value="${esc(S.F.agen[q].evidenceRef)}" placeholder="Contoh: contoh chat pelanggan, catatan perubahan tools">
+      <div class="row" style="margin-top:8px">${upBtn('AGEN:' + q)}</div>` : `<label class="f">Bukti / rujukan</label><div>${esc(S.F.agen[q].evidenceRef) || '<span class="dim">—</span>'}</div>`}${fileChips('AGEN:' + q, ed)}</div>`).join('')}</div></div>
+    ${ed ? `<div class="row sec noprint"><span class="sp"></span><button class="btn" data-act="saveProfil">Simpan</button><button class="btn pri" data-act="saveProfilNext">Simpan dan lanjut ke aksi →</button></div>` : ''}`;
+}
+
+/* ---------- tab 2: actions ---------- */
+function tAksi() {
+  const d = S.A, ed = d.perm.editFakta, ver = d.perm.verifikasiFakta, AQ = S.R.ACTION_QUESTIONS;
+  const head = `<div class="card"><h2>Aksi penting agen</h2><p class="muted">Catat setiap tindakan agen yang <b>mengubah sesuatu</b> atau <b>terlihat pihak luar</b>: mengirim pesan, mengubah data, memproses uang, memesan barang. Ambil dari alur kerja di tab Profil. Membaca data saja tidak perlu dicatat.</p>
+    ${ed ? '<div class="banner" style="margin-top:12px">Setiap jawaban perlu bukti atau rujukan (SOP, screenshot pengaturan, contoh pesan). Jawaban tanpa bukti dihitung "belum terbukti".</div>' : ''}</div>`;
+  const cards = S.F.aksi.map((x, i) => {
+    const answered = AQ.filter(q => x.umkm[q]).length, dec = ver ? AQ.filter(q => S.F.ver['AKSI|' + x.id + '|' + q]).length : 0;
+    return `<div class="card" style="margin-top:12px"><div class="row" data-act="toggleAksi" data-i="${i}" style="cursor:pointer"><span class="pill cy">ACT-${String(i + 1).padStart(2, '0')}</span><b style="flex:1;min-width:0">${esc(x.deskripsi || 'Aksi baru')}</b>
+      <small class="muted">${ver ? dec + '/' + AQ.length + ' diputuskan' : answered + '/' + AQ.length + ' terjawab'}</small><span class="dim">${x.open ? '▴' : '▾'}</span></div>
+      ${x.open ? `<div style="margin-top:14px">${ed ? `<div class="fld"><label class="f"><b>Apa yang dilakukan agen?</b></label><input data-bind="aksi.${i}.deskripsi" value="${esc(x.deskripsi)}" placeholder="Contoh: Mengirim kode voucher refund sampai Rp50.000 ke pelanggan"></div>` : ''}
+      ${AQ.map(q => qBlock(q, x.umkm[q], 'aksi.' + i + '.umkm.' + q, ed ? 'edit' : ver ? 'verify' : 'view', 'AKSI|' + x.id + '|' + q)).join('')}
+      <div class="fld" style="margin-top:14px">${ed ? `<label class="f"><b>Bukti / rujukan untuk aksi ini</b></label><textarea data-bind="aksi.${i}.evidenceRef" placeholder="Contoh: SOP refund v2 (batas Rp50.000); screenshot izin API; contoh percakapan">${esc(x.evidenceRef)}</textarea>
+        <div class="row" style="margin-top:8px">${x.id ? upBtn('AKSI:' + x.id) : '<small class="dim">Simpan dulu untuk mengunggah file.</small>'}<span class="sp"></span><button class="btn danger sm" data-act="delAksi" data-i="${i}">Hapus aksi</button></div>`
+        : `<label class="f">Bukti / rujukan</label><div style="white-space:pre-wrap">${esc(x.evidenceRef) || '<span class="dim">—</span>'}</div>`}${x.id ? fileChips('AKSI:' + x.id, ed) : ''}</div></div>` : ''}</div>`;
+  }).join('');
+  let foot = '';
+  if (ed) foot = `<div class="row sec noprint"><button class="btn" data-act="addAksi">+ Tambah aksi</button><span class="sp"></span><button class="btn" data-act="saveAksi">Simpan</button><button class="btn pri" data-act="submitFakta">Kirim untuk verifikasi</button></div>`;
+  if (ver) {
+    const tot = S.F.aksi.length * AQ.length + S.R.AGENT_QUESTIONS.length, done = Object.keys(S.F.ver).filter(k => S.F.ver[k]).length;
+    foot = `<div class="card sec"><div class="row"><h3>Verifikasi fakta</h3><span class="sp"></span><span class="pill ${done === tot ? 'ok' : 'warn'}">${done}/${tot} diputuskan</span></div>
+      <p class="muted" style="margin:6px 0 12px">Pertanyaan profil agen (R4, A3) ada di tab Profil. "Tolak bukti" mengubah jawaban menjadi UNKNOWN, sehingga dihitung belum terbukti. Kebutuhan hanya bisa dikunci bila semua dimensi punya level yang sah.</p>
+      <div class="row"><button class="btn" data-act="acceptRest">Terima semua yang belum diputuskan</button><button class="btn" data-act="saveVer">Simpan keputusan</button><span class="sp"></span>
+      <button class="btn" data-act="returnUmkm">Kembalikan ke UMKM</button><button class="btn pri" data-act="lock">Kunci kebutuhan</button></div>
+      ${S.A.final ? `<div class="sec">${reqSummary(S.A.final, 'Pratinjau dengan kode final')}</div>` : S.A.finalError ? `<p class="dim">${esc(S.A.finalError)}</p>` : ''}</div>`;
+  }
+  return head + (S.F.aksi.length ? cards : `<div class="card empty" style="margin-top:12px"><p class="muted">Belum ada aksi.</p>${ed ? '<button class="btn pri" data-act="addAksi">+ Tambah aksi pertama</button>' : ''}</div>`) + foot;
+}
+
+/* ---------- tab 3: requirements ---------- */
+function lvl(l) { return ['L', 'M', 'H'].includes(l) ? `<span class="lvl ${l}">${l}</span>` : `<span class="pill neu" title="${esc(l)}">belum sah</span>`; }
+function reqSummary(rv, title) {
+  return `<div class="row"><h3>${esc(title)}</h3><span class="sp"></span>${rv.incomplete ? '<span class="pill neu">ada dimensi tanpa level sah</span>' : ''}</div>
+    <div class="row" style="margin-top:8px">${S.R.R_DIMS.concat(S.R.A_DIMS).map(dm => `<span class="tag">${dm} ${lvl((rv.risk_level[dm] || rv.auto_level[dm]))}</span>`).join(' ')}</div>
+    <p class="muted" style="margin-top:8px">${rv.ordered.length} kontrol wajib: ${rv.ordered.map(c => ctlCode(c) + ' ' + rv.control_intensity[c]).join(' · ')} · ${rv.mrs.length} minimum requirement</p>`;
+}
+function tKebutuhan() {
+  const d = S.A, t = d.asesmen.tahap, tim = S.me.user.isTim;
+  let rv = d.kebutuhan, banner = '';
+  if (t === 'DRAF' && !tim) return `<div class="card empty"><div class="logo">MVE</div><h2>Kebutuhan muncul setelah fakta dikirim</h2><p class="muted" style="max-width:520px;margin:8px auto">Lengkapi profil dan aksi, lalu kirim untuk verifikasi. Setelah itu Anda bisa melihat pratinjau kontrol yang wajib ada.</p></div>`;
+  if (t === 'DRAF' || t === 'DIAJUKAN') {
+    rv = tim && d.final ? d.final : d.draf;
+    banner = `<div class="banner warn">Pratinjau ${tim && d.final ? 'dengan kode final asesor' : 'berdasarkan jawaban UMKM'}. Belum diverifikasi dan belum dikunci.</div>`;
+  } else banner = `<div class="banner"><span>Kebutuhan dikunci pada ${fmt(d.asesmen.dikunci)}. Kebutuhan ini berasal dari fakta risiko dan otonomi yang sudah diverifikasi. Kebutuhan <b>tidak turun</b> karena keterbatasan kapasitas. Satu-satunya cara sah mengubahnya adalah mengubah fakta agen, lalu menilai ulang.</span></div>`;
+  if (!rv) return `<div class="card"><p class="muted">${esc(d.drafError || d.kebutuhanError || 'Pratinjau belum tersedia.')}</p></div>`;
+  return banner + reqView(rv);
+}
+function reqView(rv) {
+  const prof = rv.risk_profile.map(r => [r.Risk_ID, r.Risk_Dimension, r.MVE_Level, r['Driving_Action(s)']]).concat(rv.auto_profile.map(r => [r.Autonomy_ID, r.Autonomy_Dimension, r.MVE_Level, r['Driving_Action(s)']]));
+  const mrsBy = {}; rv.mrs.forEach(m => { (mrsBy[m['Control ID']] = mrsBy[m['Control ID']] || []).push(m); });
+  return `<div class="card sec"><h3>Profil risiko dan otonomi</h3><p class="muted">Level tiap dimensi diambil dari aksi dengan level tertinggi yang terbukti (worst credible action).</p>
+    <div class="grid g4" style="margin-top:12px">${prof.map(p => `<div class="metric"><div class="row"><span class="tag">${p[0]}</span><span class="sp"></span>${lvl(p[2])}</div><p style="margin-top:6px"><b style="font-weight:500">${esc(ID.dim[p[0]])}</b><br><small>${esc(p[1])}</small></p><small class="dim">${p[3] && p[3] !== '—' ? 'dari ' + esc(p[3].replace(/AGENT/g, 'profil agen')) : '—'}</small></div>`).join('')}</div></div>
+    <div class="card sec"><h3>Kebutuhan enforceability (FER)</h3><div class="grid g3" style="margin-top:12px">${S.R.FERS.map(f => { const i = rv.intensity[f];
+      return `<div class="metric" style="${i ? '' : 'opacity:.5'}"><div class="row"><span class="pill cy">${ID.fer[f][0]}</span><span class="sp"></span>${i ? `<span class="pill ${i === 'I3' ? 'bad' : i === 'I2' ? 'warn' : 'neu'}">${i} · ${ID.inten[i][0]}</span>` : '<span class="pill neu">tidak aktif</span>'}</div>
+      <p style="margin-top:8px"><b style="font-weight:500">${ID.fer[f][2]}</b><br><small>${ID.fer[f][1]}${f === 'F5' ? ' · selalu wajib' : ''}</small></p>${i && rv.basis[f] ? `<small class="dim">${esc(rv.basis[f])}</small>` : ''}</div>`; }).join('')}</div></div>
+    <div class="card sec"><div class="row"><h3>${rv.ordered.length} kontrol wajib</h3><span class="sp"></span><span class="pill vi">${rv.mrs.length} minimum requirement</span></div>
+    ${rv.not_applicable.length ? `<p class="muted" style="margin-top:6px">Tidak berlaku karena agen tidak punya wewenang menulis/menjalankan (A2 = L): ${rv.not_applicable.map(ctlCode).join(', ')}.</p>` : ''}
+    <div style="margin-top:12px">${rv.ordered.map(c => `<div class="ctl"><div class="row"><span class="pill cy">${ctlCode(c)}</span><b>${ID.ctl[c][0]}</b><span class="dim">${esc(S.R.CONTROL_NAMES[c])}</span><span class="sp"></span>
+      <span class="pill ${rv.control_intensity[c] === 'I3' ? 'bad' : rv.control_intensity[c] === 'I2' ? 'warn' : 'neu'}">${rv.control_intensity[c]} · ${ID.inten[rv.control_intensity[c]][0]}</span></div>
+      <p class="muted" style="margin-top:6px">${ID.ctl[c][1]}</p><small class="dim">Dituntut oleh: ${rv.demanded_by[c].map(x => { const p = x.split('@'); return ID.fer[p[0]][0] + '@' + p[1]; }).join(', ')}</small>
+      <details><summary>${(mrsBy[c] || []).length} minimum requirement (teks asli)</summary>${(mrsBy[c] || []).map(m => `<div style="margin-top:10px"><span class="mono" style="color:var(--cyan2)">${esc(m['MRS ID'])}</span> <span class="tag">${esc(m.Introduced_At)}</span> <span class="tag">${esc(m.Requirement_Type)}</span>
+        <p style="margin:4px 0">${esc(m['Minimum Requirement'])}</p><small class="dim"><b>Bukti:</b> ${esc(m.Evidence_Criteria)}<br><b>Opsi implementasi:</b> ${esc(m.Implementation_Options)}<br><b>Contoh bukti:</b> ${esc(m['Evidence Example'])}</small></div>`).join('')}</details></div>`).join('')}</div>
+    <p class="hint" style="margin-top:12px">Engine MVE ${esc(S.R.ENGINE_VERSION)} · SHA-256 ${esc(S.R.SOURCE_SHA256.slice(0, 16))}… · identik dengan rilis Zenodo 10.5281/zenodo.23915772</p></div>`;
+}
+
+/* ---------- tab 4: capacity ---------- */
+function tKapasitas() {
+  const d = S.A, ed = d.perm.editKapasitas, kl = d.perm.klasifikasiKapasitas, t = d.asesmen.tahap;
+  const by = {}; d.kapasitas.forEach(k => { (by[k.control] = by[k.control] || []).push(k); });
+  const pv = d.pratinjau, pvRow = {}, pvCtl = {};
+  if (pv && pv.capacity) pv.capacity.forEach(r => { pvRow[r.control + '|' + r.dim] = r; });
+  if (pv && pv.viability) pv.viability.forEach(v => { pvCtl[v.Control_ID] = v; });
+  const res = t === 'SELESAI' && d.hasil ? d.hasil : null, resRow = {}, resCtl = {};
+  if (res) { res.capacity.forEach(r => { resRow[r.control + '|' + r.dim] = r; }); res.viability.forEach(v => { resCtl[v.Control_ID] = v; }); }
+  const mTot = d.kapasitas.filter(k => k.req === 'M').length, mDone = d.kapasitas.filter(k => k.req === 'M' && S.F.kap[k.id].usulanForm).length;
+  const sel = (attr, id, map, val, ph) => `<select ${attr}="${esc(id)}"><option value="">${ph}</option>${Object.keys(map).map(k => `<option value="${k}" ${val === k ? 'selected' : ''}>${esc(map[k][0])} — ${esc(map[k][1])}</option>`).join('')}</select>`;
+  if (!Object.keys(S.F.open).some(k => k.indexOf('kap:') === 0)) { const first = Object.keys(by).sort().find(c => by[c].some(k => k.req === 'M' && !(kl ? S.F.klas[k.id].form : S.F.kap[k.id].usulanForm))) || Object.keys(by).sort()[0]; if (first) S.F.open['kap:' + first] = true; }
+  const head = `<div class="card"><h2>Bukti kapasitas</h2><p class="muted">Kewajiban sudah dikunci. Sekarang tunjukkan apakah usaha Anda <b>mampu</b> menjalankan setiap kontrol wajib. Kapasitas tidak mengubah kewajiban. Kapasitas hanya menentukan apakah kewajiban sudah bisa dipenuhi, dan jalur perbaikannya.</p>
+    <div class="banner" style="margin-top:12px">${esc(ID.subjectRule)}</div>
+    <div class="row" style="margin-top:12px"><span class="pill ${mDone === mTot ? 'ok' : 'warn'}">${mDone}/${mTot} kemampuan wajib terjawab</span><button class="btn ghost sm" data-act="openAll" data-p="kap">Buka semua kontrol</button><span class="pill neu">Wajib = harus terbukti agar kontrol viable</span><span class="pill neu">Pendukung = kekurangannya dicatat, tidak mengubah viability</span></div></div>`;
+  const ctls = Object.keys(by).sort().map(c => {
+    const rows = by[c], v = kl ? pvCtl[c] : res ? resCtl[c] : null, key = 'kap:' + c, open = !!S.F.open[key];
+    const nM = rows.filter(k => k.req === 'M').length, nDone = rows.filter(k => k.req === 'M' && (kl ? S.F.klas[k.id].form : S.F.kap[k.id].usulanForm)).length;
+    return `<div class="ctl" style="margin-top:12px"><div class="row" data-act="toggleCtl" data-k="${key}" style="cursor:pointer"><span class="pill cy">${ctlCode(c)}</span><b>${ID.ctl[c][0]}</b><span class="sp"></span>${ed || kl ? `<span class="pill ${nDone === nM ? 'ok' : 'warn'}">${nDone}/${nM} wajib</span>` : ''}<span class="pill ${rows[0].intensitas === 'I3' ? 'bad' : rows[0].intensitas === 'I2' ? 'warn' : 'neu'}">${rows[0].intensitas} · ${ID.inten[rows[0].intensitas][0]}</span>${v ? `<span class="pill ${ID.viab[v.Control_Viability][1]}">${ID.viab[v.Control_Viability][0]}</span>` : ''}<span class="dim">${open ? '▴' : '▾'}</span></div>
+      <p class="muted" style="margin-top:6px">${ID.ctl[c][1]}</p>${open ? `<small class="dim">${esc(ID.capNote[c])}</small>
+      ${rows.sort((x, y) => x.dim.localeCompare(y.dim)).map(k => { const f = S.F.kap[k.id], kk = S.F.klas[k.id], pr = kl ? pvRow[c + '|' + k.dim] : res ? resRow[c + '|' + k.dim] : null;
+        return `<div class="capr"><div><span class="tag">${k.dim}</span> <span class="pill ${k.req === 'M' ? 'cy' : 'neu'}">${k.req === 'M' ? 'Wajib' : 'Pendukung'}</span><p style="margin-top:6px"><b style="font-weight:500">${ID.cap[k.dim][1]}</b><br><small>${ID.cap[k.dim][0]}</small></p>
+          ${pr ? `<span class="pill ${(ID.evs[pr.status] || ['', 'neu'])[1]}">${(ID.evs[pr.status] || [pr.status])[0]}</span>` : ''}</div><div>
+          <small class="dim">${esc(ID.capGuide[k.dim])}</small>
+          ${ed ? `<textarea style="margin-top:8px" data-bind="kap.${k.id}.bukti" placeholder="Jelaskan kemampuan usaha untuk kontrol ini, dan sebut buktinya.">${esc(f.bukti)}</textarea>
+            <div class="grid g2" style="margin-top:8px">${sel('data-kapform', k.id, ID.forms, f.usulanForm, 'Bentuk bukti…')}${sel('data-kapdir', k.id, ID.dirs, f.usulanDirection, 'Apa yang ditunjukkan bukti…')}</div>
+            <div class="row" style="margin-top:8px">${upBtn('KAP:' + k.id)}</div>`
+          : `<p style="margin-top:8px;white-space:pre-wrap">${esc(f.bukti) || '<span class="dim">Tidak ada keterangan.</span>'}</p>${f.usulanForm ? `<small class="muted">Usulan UMKM: ${esc((ID.forms[f.usulanForm] || [f.usulanForm])[0])} · ${esc((ID.dirs[f.usulanDirection] || [f.usulanDirection || '—'])[0])}</small>` : ''}`}
+          ${fileChips('KAP:' + k.id, ed)}
+          ${kl ? `<div class="ver"><small class="muted">Klasifikasi asesor (menentukan temuan; UMKM tidak memilih temuan)</small><div class="grid g3" style="margin-top:6px">
+            ${sel('data-klsub', k.id, ID.subj, kk.subject, 'Subjek…')}${sel('data-klform', k.id, ID.forms, kk.form, 'Bentuk…')}${sel('data-kldir', k.id, ID.dirs, kk.direction, 'Arah…')}</div>
+            ${pr && pr.guard && pr.guard !== '—' ? `<div class="banner warn" style="margin-top:8px"><small>Category guard: bukti ini fakta risiko, bukan kapasitas.</small></div>` : ''}
+            ${pr && pr.warning && pr.warning !== '—' ? `<div class="banner warn" style="margin-top:8px"><small>Peringatan: teks bukti mungkin menggambarkan fakta risiko/otonomi, bukan kapasitas yang tidak ada. Status tidak berubah; mohon dicek.</small></div>` : ''}</div>`
+          : res && pr ? `<small class="dim">Klasifikasi final: ${esc((ID.subj[pr.subject] || [pr.subject])[0])} · ${esc((ID.forms[pr.form] || [pr.form])[0])} · ${esc((ID.dirs[pr.direction] || [pr.direction])[0])}</small>` : ''}</div></div>`; }).join('')}` : ''}</div>`;
+  }).join('');
+  let foot = '';
+  if (ed) foot = `<div class="row sec noprint"><span class="sp"></span><button class="btn" data-act="saveKap">Simpan</button><button class="btn pri" data-act="submitKap">Kirim untuk diperiksa</button></div>`;
+  if (kl) foot = `<div class="card sec"><div class="row"><h3>Pratinjau hasil</h3><span class="sp"></span>${pv ? statusPill(pv.final_status, true) : ''}</div>
+    <p class="muted" style="margin:6px 0 12px">Simpan klasifikasi untuk memperbarui pratinjau. Hasil akhir dihitung engine dan tidak bisa diubah setelah disimpan.</p>
+    <div class="row"><button class="btn" data-act="saveKlas">Simpan dan perbarui pratinjau</button><span class="sp"></span><button class="btn" data-act="returnUmkm">Kembalikan ke UMKM</button><button class="btn pri" data-act="finalize">Hitung hasil akhir</button></div></div>`;
+  return head + ctls + foot;
+}
+
+/* ---------- tab 5: result ---------- */
+function pathways(v, levers) {
+  const st = v.Control_Viability;
+  if (st === 'CONTROL_VIABLE') return '<p class="muted">Siap dijalankan. Jaga buktinya dan nilai ulang bila agen berubah.</p>';
+  const gaps = v.Mandatory_Capacity_Summary.split('; ').filter(x => !/=MET$/.test(x)).map(x => x.split('=')[0]);
+  const g = gaps.map(d => d + ' ' + ID.cap[d][1]).join(', ');
+  const base = S.R.BASELINE_CONTROLS.includes(v.Control_ID);
+  const acts = Array.from(new Set((levers || []).flatMap(l => l.aksi).filter(a => a !== 'agent-level answer'))).sort();
+  const lv = (levers || []).map(l => `<li>Ubah fakta <b>${l.dim}</b> (${esc(ID.dim[l.dim])}) dari ${l.dari} ke ${l.ke}${l.aksi.length ? ' pada ' + esc(l.aksi.map(a => a === 'agent-level answer' ? 'profil agen' : a).join(', ')) : ''} → ${esc(l.efek.replace(/^removes (\w+)/, (m, c) => 'menghapus ' + ctlCode(c)).replace(/^lowers (\w+)/, (m, c) => 'menurunkan ' + ctlCode(c)))}</li>`).join('');
+  return `<ol style="margin:8px 0 0 18px;padding:0">
+    ${st === 'CONTROL_INSUFFICIENT_EVIDENCE' ? `<li><b>P1 Lengkapi bukti.</b> Tunjukkan bukti terdokumentasi, didemonstrasikan, atau pernyataan + minimal 1 bukti pendukung untuk: ${esc(g)}.</li>` : ''}
+    <li><b>P2 Penuhi kapasitas.</b> Pilih opsi implementasi yang bisa Anda buktikan (lihat opsi implementasi pada MRS), atau bangun, beli, atau alihdayakan kemampuan untuk: ${esc(g)}.</li>
+    <li><b>P3 Ubah desain agen.</b> ${levers && levers.length ? 'Perubahan satu fakta yang sah:<ul style="margin:4px 0 0 16px;padding:0">' + lv + '</ul>Setelah fakta berubah, isi ulang dan nilai ulang. Kewajiban hanya berubah lewat perubahan fakta.' : 'Tidak ada perubahan satu fakta yang menurunkan kewajiban ini. Kewajiban bertahan kecuali beberapa fakta berubah bersamaan.'}${base ? ' ' + ctlCode(v.Control_ID) + ' adalah kontrol dasar untuk setiap agen (FER-5), jadi tidak bisa dihapus.' : ''}</li>
+    <li><b>P4 Tunda otonomi.</b> ${acts.length ? 'Sampai P1–P3 menutup kekurangan, jangan jalankan ' + esc(acts.join(', ')) + ' secara otonom (mis. tahan untuk persetujuan manusia).' : 'Kekurangan menyangkut agen secara keseluruhan: jalankan aksi penting dengan persetujuan/eksekusi manusia sampai P1/P2 menutup kekurangan.'}</li></ol>
+    <p class="dim" style="margin-top:6px">✕ Tidak diperbolehkan: menurunkan intensitas atau menghapus kontrol karena keterbatasan kapasitas.</p>
+    <details><summary>Teks engine (EN)</summary><p class="dim" style="font-size:12px">${esc(v.Remediation_Pathways)}</p></details>`;
+}
+function tHasil() {
+  const d = S.A, h = d.hasil;
+  if (!h) return '<div class="card"><p class="muted">Hasil belum tersedia.</p></div>';
+  const sm = {}; (h.summary || []).forEach(r => { sm[r.Output] = r.Result; });
+  const gd = {}; (h.guide || []).forEach(r => { gd[r.Bagian] = r.Isi; });
+  const cnt = s => h.viability.filter(v => v.Control_Viability === s).length;
+  const capBy = {}; h.capacity.forEach(r => { (capBy[r.control] = capBy[r.control] || []).push(r); });
+  const nwarn = +sm['Assessor warnings to re-check'] || 0;
+  return `<div class="card" style="border-color:var(--line2)"><div class="row"><div><small class="muted">Status akhir asesmen</small><div style="margin-top:6px">${statusPill(h.final_status, true)}</div></div><span class="sp"></span>
+    <button class="btn noprint" data-act="print">Cetak / simpan PDF</button></div>
+    <p style="margin-top:12px">${esc(S.R.STATUS_ID[h.final_status])}</p>
+    ${nwarn ? `<div class="banner warn" style="margin-top:10px">Ada ${nwarn} peringatan asesor. Pastikan bukti menggambarkan kapasitas usaha, bukan fakta risiko, sebelum mengandalkan status ini.</div>` : ''}
+    <div class="grid g4" style="margin-top:16px"><div class="metric"><b>${h.ordered.length}</b><span>Kontrol wajib</span></div><div class="metric"><b style="color:var(--ok)">${cnt('CONTROL_VIABLE')}</b><span>Viable</span></div>
+    <div class="metric"><b style="color:var(--warn)">${cnt('CONTROL_INSUFFICIENT_EVIDENCE')}</b><span>Belum terbukti</span></div><div class="metric"><b style="color:var(--bad)">${cnt('CONTROL_NOT_VIABLE')}</b><span>Tidak viable</span></div></div>
+    <div class="sec"><h3>Mengapa kewajibannya seperti ini</h3><p class="muted" style="margin-top:6px">${esc(gd['Mengapa kewajibannya seperti ini'] || '')}</p></div></div>
+    <div class="sec"><div class="row"><h2>Status per kontrol</h2><span class="sp"></span><button class="btn ghost sm noprint" data-act="openAll" data-p="res">Buka semua</button></div>${h.viability.map(v => { const key = 'res:' + v.Control_ID, open = !!S.F.open[key] || S.printAll, rows = (capBy[v.Control_ID] || []).sort((a, b) => a.dim.localeCompare(b.dim));
+      const gapM = rows.filter(r => r.req === 'M' && r.status !== 'MET'), gapS = rows.filter(r => r.req === 'S' && r.status !== 'MET');
+      const sum = v.Control_Viability === 'CONTROL_VIABLE' ? 'Siap dijalankan' : 'Kekurangan wajib: ' + gapM.map(r => r.dim + ' ' + ID.cap[r.dim][1] + ' (' + (ID.evs[r.status] || [r.status])[0].toLowerCase() + ')').join(', ');
+      return `<div class="ctl" style="margin-top:10px"><div class="row" data-act="toggleCtl" data-k="${key}" style="cursor:pointer"><span class="pill cy">${ctlCode(v.Control_ID)}</span><b>${ID.ctl[v.Control_ID][0]}</b><span class="sp"></span>
+      <span class="pill ${v.Required_Intensity === 'I3' ? 'bad' : v.Required_Intensity === 'I2' ? 'warn' : 'neu'}">${v.Required_Intensity}</span><span class="pill ${ID.viab[v.Control_Viability][1]}">${ID.viab[v.Control_Viability][0]}</span><span class="dim noprint">${open ? '▴' : '▾'}</span></div>
+      <small class="muted">${esc(sum)}</small>
+      ${open ? `<div class="row" style="margin-top:8px">${rows.map(r => `<span class="tag" title="${esc(ID.cap[r.dim][1])}">${r.dim} ${r.req === 'M' ? 'wajib' : 'pendukung'} · ${esc((ID.evs[r.status] || [r.status])[0])}</span>`).join(' ')}</div>
+      ${gapS.length ? `<small class="dim">Kekurangan pendukung (informasi saja, tidak mengubah viability): ${esc(gapS.map(r => r.dim + ' ' + ID.cap[r.dim][1] + ' (' + (ID.evs[r.status] || [r.status])[0].toLowerCase() + ')').join(', '))}</small>` : ''}${pathways(v, h.levers[v.Control_ID])}` : ''}</div>`; }).join('')}</div>
+    ${vDecision()}
+    <div class="card sec"><h3>Panduan membaca (dari engine)</h3><details><summary>Tampilkan panduan lengkap</summary><table class="t" style="margin-top:8px">${(h.guide || []).filter(r => r.Bagian !== '—').map(r => `<tr><td style="width:34%"><b style="font-weight:500">${esc(r.Bagian)}</b></td><td style="white-space:pre-wrap">${esc(r.Isi)}</td></tr>`).join('')}</table></details></div>
+    ${d.perm.ulang ? `<div class="card sec noprint"><h3>Asesmen ulang</h3><p class="muted">Kewajiban hanya berubah bila fakta agen berubah. Pilih jenis asesmen ulang:</p><div class="row" style="margin-top:10px">
+      <button class="btn" data-act="clone" data-m="KAPASITAS">Perbarui bukti kapasitas (P1/P2)</button><button class="btn" data-act="clone" data-m="FAKTA">Ubah fakta agen (P3/P4 atau perubahan material)</button></div></div>` : ''}`;
+}
+function vDecision() {
+  const d = S.A, est = d.asesmen.status === 'MVE_ESTABLISHED';
+  const hist = d.keputusan.length ? `<div class="list" style="margin-top:10px">${d.keputusan.map(k => `<div class="it"><span class="pill vi">${esc((ID.dec[k.keputusan] || k.keputusan).split(' (')[0])}</span><small class="muted">${esc(k.oleh)} · ${fmt(k.at)}${k.catatan ? ' · ' + esc(k.catatan) : ''}</small></div>`).join('')}</div>` : '';
+  if (!d.perm.putuskan) return d.keputusan.length ? `<div class="card sec"><h3>Keputusan pemilik</h3>${hist}</div>` : '';
+  const opts = (est ? ['TERIMA_HASIL'] : []).concat(['P1_BUKTI', 'P2_KAPASITAS', 'P3_REDESAIN', 'P4_TUNDA']).concat(est ? [] : ['OPERASI_DI_BAWAH_MINIMUM']);
+  return `<div class="card sec noprint"><h3>Keputusan pemilik</h3><p class="muted">Keputusan tetap di tangan Anda. Keputusan dicatat dan tidak mengubah status MVE.</p>
+    <div class="col" style="margin-top:10px">${opts.map(o => `<label class="chk"><input type="radio" name="dec" value="${o}"><span>${esc(ID.dec[o])}</span></label>`).join('')}</div>
+    <div id="ackBox" style="display:none;margin-top:10px" class="banner bad"><label class="chk"><input type="checkbox" id="ack"><span>Saya memahami bahwa agen dijalankan di bawah standar minimum. Keputusan ini dicatat, dan status MVE tetap "${esc(ID.status[d.asesmen.status] ? ID.status[d.asesmen.status][0] : d.asesmen.status)}", tidak menjadi Established.</span></label></div>
+    <textarea id="decNote" style="margin-top:10px" placeholder="Catatan (opsional): rencana, tenggat, atau alasan"></textarea><div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn pri" data-act="decide">Catat keputusan</button></div>${hist}</div>`;
+}
+
+/* ============================================================ board */
+async function loadBoard() { S.board = await run(api('apiBoard', S.token, S.boardUmkm || '')); if (S.me.user.isTim && !S.list) S.list = await run(api('apiListAsesmen', S.token)); }
+function vBoard() {
+  const B = S.board || { cards: [] }, cols = [['TODO', 'To Do', 'Belum mulai'], ['PROSES', 'Proses', 'Sedang dikerjakan'], ['REVIEW', 'Review', 'Sudah jadi, tunggu dicek'], ['SELESAI', 'Selesai', 'Beres']];
+  const today = new Date().toISOString().slice(0, 10);
+  const umkms = S.me.user.isTim ? Array.from(new Map((S.list || []).map(a => [a.umkmId, a.umkm])).entries()) : [];
+  return `<div class="row" style="margin:10px 0 18px"><div><h1>Papan perbaikan</h1><p class="muted">Kartu dibuat otomatis dari kontrol yang belum viable. Setelah kartu selesai, buat asesmen ulang agar statusnya diperbarui.</p></div><span class="sp"></span>
+    ${S.me.user.isTim ? `<select id="boardUmkm" style="width:auto"><option value="">Semua UMKM</option>${umkms.map(u => `<option value="${esc(u[0])}" ${S.boardUmkm === u[0] ? 'selected' : ''}>${esc(u[1])}</option>`).join('')}</select>` : ''}</div>
+    <div class="kan">${cols.map(c => { const cs = B.cards.filter(x => x.status === c[0]);
+      return `<div class="kcol" data-col="${c[0]}"><div class="row"><b>${c[1]}</b><span class="tag">${cs.length}</span><span class="sp"></span><small class="dim">${c[2]}</small></div>
+      ${cs.map(k => `<div class="kcard" draggable="true" data-card="${esc(k.id)}" data-act="editCard" data-id="${esc(k.id)}"><div class="row"><span class="pill ${k.jalur === 'P1' ? 'warn' : 'bad'}">${esc(k.jalur || '—')}</span><span class="tag">${esc(ctlCode(k.control))}</span><span class="sp"></span>
+        ${k.tenggat ? `<small class="${k.tenggat < today && k.status !== 'SELESAI' ? '' : 'dim'}" style="${k.tenggat < today && k.status !== 'SELESAI' ? 'color:var(--bad)' : ''}">${k.tenggat < today && k.status !== 'SELESAI' ? 'Telat · ' : ''}${fmtD(k.tenggat)}</small>` : ''}</div>
+        <p style="margin:8px 0 4px"><b style="font-weight:500">${esc(ID.ctl[k.control] ? ID.ctl[k.control][0] : k.judul)}</b></p><small class="muted">${esc(k.judul.split('·').slice(1).join('·').trim())}</small>
+        <div class="bar"><i style="width:${k.progres}%"></i></div><div class="row" style="margin-top:8px"><small class="dim">${esc(S.me.user.isTim ? k.umkm + ' · ' : '')}${esc(k.agen)}</small><span class="sp"></span>${k.picNama ? `<span class="av" style="width:24px;height:24px;font-size:10px" title="${esc(k.picNama)}">${esc(initials(k.picNama))}</span>` : ''}</div></div>`).join('')}</div>`; }).join('')}</div>`;
+}
+function editCard(id) {
+  const k = S.board.cards.find(c => c.id === id); if (!k) return;
+  const users = S.board.users || [];
+  const o = modal(`<div class="row"><span class="pill ${k.jalur === 'P1' ? 'warn' : 'bad'}">${esc(k.jalur)}</span><span class="tag">${esc(ctlCode(k.control))}</span><span class="sp"></span><button class="btn ghost sm" data-close>✕</button></div>
+    <h3 style="margin:10px 0 4px">${esc(ID.ctl[k.control] ? ID.ctl[k.control][0] : k.judul)}</h3><p class="muted">${esc(k.deskripsi)}</p>
+    <div class="grid g2" style="margin-top:14px"><div class="fld"><label class="f">Status</label><select id="kSt">${['TODO', 'PROSES', 'REVIEW', 'SELESAI'].map(s => `<option ${k.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+    <div class="fld"><label class="f">Progres: <b id="kPv">${k.progres}%</b></label><input id="kPr" type="range" min="0" max="100" step="5" value="${k.progres}" style="padding:0"></div>
+    ${users.length ? `<div class="fld"><label class="f">Penanggung jawab (PIC)</label><select id="kPic"><option value="">—</option>${users.map(u => `<option value="${esc(u.id)}" ${k.pic === u.id ? 'selected' : ''}>${esc(u.nama)}</option>`).join('')}</select></div>` : ''}
+    <div class="fld"><label class="f">Tenggat</label><input id="kTg" type="date" value="${esc(k.tenggat)}"></div></div>
+    <div class="fld"><label class="f">Catatan / link hasil kerja</label><textarea id="kCt">${esc(k.catatan)}</textarea></div><div class="row"><span class="sp"></span><button class="btn ghost" data-close>Batal</button><button class="btn pri" id="kSave">Simpan</button></div>`);
+  o.querySelector('#kPr').oninput = e => { o.querySelector('#kPv').textContent = e.target.value + '%'; };
+  o.querySelector('#kSave').onclick = async () => {
+    const p = { id, status: o.querySelector('#kSt').value, progres: +o.querySelector('#kPr').value, tenggat: o.querySelector('#kTg').value, catatan: o.querySelector('#kCt').value };
+    if (o.querySelector('#kPic')) p.pic = o.querySelector('#kPic').value;
+    await run(api('apiSaveCard', S.token, p), 'Kartu disimpan'); o.remove(); await loadBoard(); render();
+  };
+}
+
+/* ============================================================ research */
+async function loadResearch() { S.research = await run(api('apiResearch', S.token)); }
+function vResearch() {
+  const R = S.research || { asesmen: [], peran: [] }, A = R.asesmen;
+  const fin = A.filter(a => a.tahap === 'SELESAI'), ver = A.filter(a => a.jawaban);
+  const tj = ver.reduce((s, a) => s + a.jawaban, 0), ts = ver.reduce((s, a) => s + a.selisih, 0);
+  const dims = S.R.R_DIMS.concat(S.R.A_DIMS), dimTot = {}; dims.forEach(d => { dimTot[d] = ver.reduce((s, a) => s + (a.selisihPerDimensi[d] || 0), 0); });
+  const st = {}; fin.forEach(a => { st[a.status] = (st[a.status] || 0) + 1; });
+  return `<div class="row" style="margin:10px 0 18px"><div><h1>Dasbor riset</h1><p class="muted">Data lintas UMKM untuk evaluasi lapangan MVE. Angka dihitung langsung dari Sheet.</p></div><span class="sp"></span>
+    <button class="btn" data-act="export" data-anon="1">Ekspor data (anonim)</button><button class="btn" data-act="export" data-anon="0">Ekspor lengkap</button></div>
+    <div class="grid g4"><div class="metric"><b>${R.umkmAktif}</b><span>UMKM aktif</span></div><div class="metric"><b>${A.length}</b><span>Asesmen (semua siklus)</span></div>
+    <div class="metric"><b>${fin.length}</b><span>Hasil keluar</span></div><div class="metric"><b>${tj ? Math.round(ts / tj * 100) : 0}%</b><span>Selisih jawaban UMKM vs verifikasi (${ts}/${tj})</span></div></div>
+    <div class="grid g2 sec"><div class="card"><h3>Status akhir</h3><div class="col" style="margin-top:10px">${Object.keys(ID.status).map(s => `<div class="row">${statusPill(s)}<span class="sp"></span><b>${st[s] || 0}</b></div>`).join('')}</div></div>
+    <div class="card"><h3>Selisih per dimensi</h3><p class="muted" style="font-size:12px">Berapa kali jawaban UMKM diubah/ditolak asesor. Bahan untuk RQ1b (wewenang yang dikira vs aktual).</p>
+      <div class="col" style="margin-top:8px">${dims.map(d => `<div class="row"><span class="tag">${d}</span><small>${esc(ID.dim[d])}</small><span class="sp"></span><b>${dimTot[d]}</b></div>`).join('')}</div></div></div>
+    <div class="card sec"><h3>Asesmen</h3><div class="tscroll"><table class="t" style="margin-top:8px"><tr><th>UMKM</th><th>Agen</th><th>Siklus</th><th>Tahap</th><th>Status</th><th>Selisih</th><th>Kontrol</th><th>Hari</th><th>Keputusan</th><th></th></tr>
+      ${A.map(a => `<tr><td>${esc(a.umkm)}</td><td>${esc(a.agen)}</td><td>${esc(a.siklus)}</td><td><small>${ID.tahap[a.tahap][1]}</small></td><td>${statusPill(a.status) || '—'}</td><td>${a.jawaban ? a.selisih + '/' + a.jawaban : '—'}</td>
+      <td><small class="mono">${esc(a.kontrol || '—')}</small><br><small class="dim">${a.viable !== '' ? `viable ${a.viable} · belum ${a.belumTerbukti} · tidak ${a.tidakViable}` : ''}</small></td><td>${esc(a.hariSampaiSelesai || '—')}</td><td><small>${esc(a.keputusan || '—')}</small></td>
+      <td><button class="btn sm" data-act="openA" data-id="${esc(a.id)}">Buka</button></td></tr>`).join('')}</table></div></div>
+    <div class="card sec"><h3>Pola peran di UMKM</h3><p class="muted" style="font-size:12px">Orang dengan lebih dari satu peran ditandai. Ini indikator awal <i>accountability role collapse</i>.</p>
+      <div class="tscroll"><table class="t" style="margin-top:8px"><tr><th>UMKM</th><th>Nama</th><th>Peran</th><th></th></tr>${R.peran.map(p => `<tr><td>${esc(p.umkm)}</td><td>${esc(p.nama)}</td><td>${esc(p.peran.map(r => ID.roles[r] || r).join(', '))}</td><td>${p.ganda ? '<span class="pill warn">peran ganda</span>' : ''}</td></tr>`).join('')}</table></div></div>`;
+}
+
+/* ============================================================ admin */
+async function loadAdmin() { S.admin = await run(api('apiAdminData', S.token)); }
+function vAdmin() {
+  const A = S.admin || { umkm: [], users: [], settings: [] }, t = S.adminTab;
+  const tabs = [['umkm', 'UMKM'], ['users', 'Pengguna'], ['set', 'Pengaturan'], ['test', 'Uji engine']];
+  let body = '';
+  if (t === 'umkm') body = `<div class="row"><p class="muted">Setiap UMKM punya kode masuk sendiri. Bagikan kode ini ke pemilik usaha.</p><span class="sp"></span><button class="btn pri" data-act="umkmForm">+ UMKM baru</button></div>
+    <div class="tscroll"><table class="t" style="margin-top:10px"><tr><th>Nama</th><th>Kode masuk</th><th>Sektor / skala</th><th>Consent</th><th>Status</th><th></th></tr>${A.umkm.map(u => `<tr><td><b style="font-weight:500">${esc(u.nama)}</b><br><small class="dim">${esc(u.kota)}</small></td>
+    <td><span class="mono" style="font-size:14px;color:var(--cyan2)">${esc(u.kode)}</span></td><td><small>${esc(u.sektor)}<br>${esc(u.skala)}</small></td><td>${u.consent ? `<span class="pill ok">${esc(u.consent)}</span><br><small class="dim">${fmtD(u.consentAt)}</small>` : '<span class="pill warn">belum</span>'}</td>
+    <td>${u.aktif ? '<span class="pill ok">aktif</span>' : '<span class="pill neu">nonaktif</span>'}</td><td><button class="btn sm" data-act="umkmForm" data-id="${esc(u.id)}">Ubah</button></td></tr>`).join('')}</table></div>`;
+  if (t === 'users') body = `<div class="row"><p class="muted">Kode tim peneliti: <span class="mono" style="color:var(--cyan2)">${esc(A.kodeTim)}</span>. Pengguna membuat PIN sendiri saat masuk pertama.</p><span class="sp"></span><button class="btn pri" data-act="userForm">+ Pengguna baru</button></div>
+    <div class="tscroll"><table class="t" style="margin-top:10px"><tr><th>Nama</th><th>Asal</th><th>Peran</th><th>PIN</th><th>Terakhir masuk</th><th></th></tr>${A.users.map(u => `<tr><td><b style="font-weight:500">${esc(u.nama)}</b><br><small class="dim">${esc(u.email)}</small></td>
+    <td><small>${u.umkmId === 'TIM' ? 'Tim peneliti' : esc((A.umkm.find(x => x.id === u.umkmId) || {}).nama || u.umkmId)}</small></td><td><small>${esc(u.peran.map(r => ID.roles[r] || r).join(', '))}</small>${u.aktif ? '' : ' <span class="pill neu">nonaktif</span>'}</td>
+    <td>${u.adaPin ? '<span class="pill ok">ada</span>' : '<span class="pill neu">belum</span>'}</td><td><small>${fmt(u.terakhir)}</small></td><td class="row"><button class="btn sm" data-act="userForm" data-id="${esc(u.id)}">Ubah</button>${u.adaPin ? `<button class="btn sm" data-act="resetPin" data-id="${esc(u.id)}">Reset PIN</button>` : ''}</td></tr>`).join('')}</table></div>`;
+  if (t === 'set') body = `<p class="muted">Teks consent: setelah protokol etik disetujui, tempel teks resminya di sini dan naikkan versinya. Semua UMKM akan diminta menyetujui ulang.</p>
+    <div style="margin-top:12px">${A.settings.map(s => `<div class="fld"><label class="f"><b>${esc(s.kunci)}</b> · ${esc(s.ket)}</label>${s.kunci === 'CONSENT_TEKS' ? `<textarea data-set="${esc(s.kunci)}" style="min-height:200px">${esc(s.nilai)}</textarea>` : `<input data-set="${esc(s.kunci)}" value="${esc(s.nilai)}">`}</div>`).join('')}</div>
+    <div class="row"><span class="sp"></span><button class="btn pri" data-act="saveSet">Simpan pengaturan</button></div>`;
+  if (t === 'test') body = `<p class="muted">Menjalankan uji mandiri engine di server: 6.561 profil rule space, cek C1–C5, guard, consequence floor, invariansi kapasitas, dan pencocokan dengan output golden NusaMart.</p>
+    <button class="btn pri" style="margin-top:12px" data-act="selfTest">Jalankan uji engine</button><div id="testOut" style="margin-top:14px">${S.testRes ? testView(S.testRes) : ''}</div>`;
+  return `<div class="row" style="margin:10px 0 6px"><h1>Kelola</h1></div><div class="tabs">${tabs.map(x => `<button class="${t === x[0] ? 'on' : ''}" data-act="adminTab" data-t="${x[0]}">${x[1]}</button>`).join('')}</div><div class="card">${body}</div>`;
+}
+function testView(r) {
+  const ok = r.golden.every(g => g.cocok);
+  return `<div class="banner ${ok ? '' : 'bad'}"><b>${ok ? 'Lulus' : 'Ada yang tidak cocok'}</b><span>${r.checks.length} cek lulus · engine ${esc(r.engine)} · ${r.detik} detik</span></div>
+    <div class="grid g2" style="margin-top:12px"><table class="t"><tr><th>Rule space</th><th></th></tr>${r.ruleSpace.map(x => `<tr><td>${esc(x['Rule-space metric'])}</td><td>${esc(x.Value)}</td></tr>`).join('')}</table>
+    <table class="t"><tr><th>Golden NusaMart</th><th></th></tr>${r.golden.map(g => `<tr><td>${esc(g.item)}</td><td>${g.cocok ? '<span class="pill ok">cocok</span>' : '<span class="pill bad">beda</span>'}<br><small class="mono dim">${esc(g.hasil)}</small></td></tr>`).join('')}</table></div>
+    <details><summary>${r.checks.length} cek</summary><small class="dim">${r.checks.map(esc).join('<br>')}</small></details><p class="hint">SHA-256 ${esc(r.sha)}</p>`;
+}
+function umkmForm(id) {
+  const u = id ? S.admin.umkm.find(x => x.id === id) : { nama: '', sektor: '', skala: '', kota: '', aktif: true, catatan: '' };
+  const o = modal(`<h3>${id ? 'Ubah UMKM' : 'UMKM baru'}</h3><div style="margin-top:14px"><div class="fld"><label class="f">Nama usaha *</label><input id="uN" value="${esc(u.nama)}"></div>
+    <div class="grid g2"><div class="fld"><label class="f">Sektor</label><input id="uS" value="${esc(u.sektor)}" placeholder="Kuliner, retail online, jasa…"></div><div class="fld"><label class="f">Skala</label><select id="uK">${['', 'Mikro', 'Kecil', 'Menengah'].map(s => `<option ${u.skala === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div></div>
+    <div class="fld"><label class="f">Kota</label><input id="uC" value="${esc(u.kota)}"></div><div class="fld"><label class="f">Catatan internal</label><input id="uT" value="${esc(u.catatan)}"></div>
+    <label class="chk"><input type="checkbox" id="uA" ${u.aktif ? 'checked' : ''}><span>Aktif</span></label></div><div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn ghost" data-close>Batal</button><button class="btn pri" id="uSave">Simpan</button></div>`);
+  o.querySelector('#uSave').onclick = async () => {
+    const r = await run(api('apiAdminSaveUmkm', S.token, { id, nama: o.querySelector('#uN').value, sektor: o.querySelector('#uS').value, skala: o.querySelector('#uK').value, kota: o.querySelector('#uC').value, catatan: o.querySelector('#uT').value, aktif: o.querySelector('#uA').checked }), 'UMKM disimpan');
+    o.remove(); await loadAdmin(); render(); if (!id) modal(`<h3>Kode masuk UMKM</h3><p class="muted">Bagikan kode ini ke pemilik usaha, lalu tambahkan penggunanya di tab Pengguna.</p><p class="mono" style="font-size:28px;color:var(--cyan2);margin:16px 0">${esc(r.kode)}</p><div class="row"><span class="sp"></span><button class="btn pri" data-close>Oke</button></div>`);
+  };
+}
+function userForm(id) {
+  const A = S.admin, u = id ? A.users.find(x => x.id === id) : { nama: '', email: '', umkmId: A.umkm[0] ? A.umkm[0].id : 'TIM', peran: [], aktif: true };
+  const roleBoxes = umkmId => (umkmId === 'TIM' ? ['ASESOR', 'ADMIN'] : ['PEMILIK', 'OPERATOR', 'IT_VENDOR']).map(r => `<label class="chk"><input type="checkbox" class="uR" value="${r}" ${u.peran.includes(r) ? 'checked' : ''}><span>${ID.roles[r]}</span></label>`).join('');
+  const o = modal(`<h3>${id ? 'Ubah pengguna' : 'Pengguna baru'}</h3><div style="margin-top:14px"><div class="fld"><label class="f">Nama panggilan *</label><input id="pN" value="${esc(u.nama)}"></div>
+    <div class="fld"><label class="f">Email (opsional)</label><input id="pE" value="${esc(u.email)}"></div>
+    <div class="fld"><label class="f">Asal</label><select id="pU" ${id ? 'disabled' : ''}><option value="TIM" ${u.umkmId === 'TIM' ? 'selected' : ''}>Tim peneliti</option>${A.umkm.map(x => `<option value="${esc(x.id)}" ${u.umkmId === x.id ? 'selected' : ''}>${esc(x.nama)}</option>`).join('')}</select></div>
+    <label class="f">Peran (boleh lebih dari satu)</label><div id="pRoles" class="col">${roleBoxes(u.umkmId)}</div><label class="chk" style="margin-top:12px"><input type="checkbox" id="pA" ${u.aktif ? 'checked' : ''}><span>Aktif</span></label></div>
+    <div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn ghost" data-close>Batal</button><button class="btn pri" id="pSave">Simpan</button></div>`);
+  o.querySelector('#pU').onchange = e => { u.peran = []; o.querySelector('#pRoles').innerHTML = roleBoxes(e.target.value); };
+  o.querySelector('#pSave').onclick = async () => {
+    await run(api('apiAdminSaveUser', S.token, { id, umkmId: o.querySelector('#pU').value, nama: o.querySelector('#pN').value, email: o.querySelector('#pE').value, aktif: o.querySelector('#pA').checked,
+      peran: Array.from(o.querySelectorAll('.uR:checked')).map(x => x.value) }), 'Pengguna disimpan');
+    o.remove(); await loadAdmin(); render();
+  };
+}
+
+/* ============================================================ uploads */
+function compressImage(file) {
+  return new Promise(res => {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size < 1.2 * 1048576) { res(file); return; }
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const s = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => { URL.revokeObjectURL(url); res(b ? new File([b], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : file); }, 'image/jpeg', 0.82); };
+    img.onerror = () => res(file); img.src = url;
+  });
+}
+$('#picker').addEventListener('change', async e => {
+  const f0 = e.target.files[0]; e.target.value = ''; if (!f0) return;
+  const f = await compressImage(f0);
+  if (f.size > 10 * 1048576) { toast('Ukuran file maksimal 10 MB.', true); return; }
+  const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
+  const meta = await run(api('apiUpload', S.token, S.A.asesmen.id, S.upTarget, f.name, f.type, b64), 'File terunggah');
+  S.A.files.push(meta); render();
+});
+
+/* ============================================================ actions */
+const ACT = {
+  async loginKode() { const k = $('#kode').value.trim().toUpperCase(); if (!k) { toast('Isi kode masuk dulu.', true); return; } const r = await run(api('apiLoginStart', k)); ls.set('mve_kode', k); Object.assign(S.login, { step: 2, kode: k, umkmNama: r.umkmNama, users: r.users }); render(); },
+  loginBack() { S.login = { step: 1, kode: S.login.kode }; render(); },
+  loginBack2() { S.login.step = 2; render(); },
+  loginPick(el) { S.login.uid = el.dataset.id; S.login.step = 3; render(); },
+  async loginGo() { const p = $('#pin').value, p2 = $('#pin2') ? $('#pin2').value : undefined; const r = await run(api('apiLogin', S.login.kode, S.login.uid, p, p2)); S.token = r.token; ls.set('mve_token', r.token); await boot(); },
+  menu() { S.menu = !S.menu; render(); },
+  logout() { logoutLocal(); },
+  gantiPin() { S.menu = false; render(); const o = modal(`<h3>Ganti PIN</h3><div style="margin-top:12px"><div class="fld"><label class="f">PIN lama</label><input id="gp1" type="password" inputmode="numeric" maxlength="6" class="pinbox"></div>
+      <div class="fld"><label class="f">PIN baru (4–6 angka)</label><input id="gp2" type="password" inputmode="numeric" maxlength="6" class="pinbox"></div></div><div class="row"><span class="sp"></span><button class="btn ghost" data-close>Batal</button><button class="btn pri" id="gpS">Simpan</button></div>`);
+    o.querySelector('#gpS').onclick = async () => { await run(api('apiChangePin', S.token, o.querySelector('#gp1').value, o.querySelector('#gp2').value), 'PIN diganti'); o.remove(); }; },
+  async consent() { if (!$('#setuju').checked) { toast('Centang persetujuan dulu.', true); return; } await run(api('apiConsent', S.token, true), 'Terima kasih'); await boot(); },
+  nav(el) { go(el.dataset.v); },
+  filter(el) { S.filter = el.dataset.t; render(); },
+  async newA() { const id = await run(api('apiCreateAsesmen', S.token)); go('asesmen', { aid: id, tab: 'profil' }); },
+  async newAFor() { const u = $('#newFor').value; if (!u) { toast('Pilih UMKM dulu.', true); return; } const id = await run(api('apiCreateAsesmen', S.token, u)); go('asesmen', { aid: id, tab: 'profil' }); },
+  openA(el) { go('asesmen', { aid: el.dataset.id, tab: null }); },
+  async tab(el) { if (S.dirty && !(await confirmBox('Perubahan belum disimpan', 'Simpan dulu sebelum pindah tab?', 'Pindah tanpa simpan', true))) return; if (S.dirty) { await loadA(S.aid); } S.tab = el.dataset.t; render(); window.scrollTo(0, 0); },
+  pick(el) { setPath(S.F, el.dataset.path, el.dataset.val); S.dirty = true; const y = window.scrollY; render(); window.scrollTo(0, y); },
+  toggleAksi(el) { const x = S.F.aksi[+el.dataset.i]; x.open = !x.open; render(); },
+  addAksi() { S.F.aksi.forEach(x => { x.open = false; }); S.F.aksi.push({ id: '', deskripsi: '', evidenceRef: '', umkm: {}, open: true }); S.dirty = true; render(); setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 30); },
+  async delAksi(el) { if (!(await confirmBox('Hapus aksi?', 'Aksi ini dan jawabannya akan dihapus saat Anda menyimpan.', 'Hapus', true))) return; S.F.aksi.splice(+el.dataset.i, 1); S.dirty = true; render(); },
+  async saveProfil() { await saveProfil(); toast('Profil disimpan'); },
+  async saveProfilNext() { await saveProfil(); S.tab = 'aksi'; render(); window.scrollTo(0, 0); },
+  async saveAksi() { await saveAksi(); toast('Aksi disimpan'); },
+  async submitFakta() {
+    if (!(await confirmBox('Kirim untuk verifikasi?', 'Setelah dikirim, jawaban tidak bisa diubah kecuali asesor mengembalikannya. Anda lalu bisa melihat pratinjau kebutuhan.', 'Kirim'))) return;
+    await saveProfil(true); await saveAksi(true); await run(api('apiSubmitFakta', S.token, S.aid), 'Terkirim. Tim peneliti akan memverifikasi.'); S.tab = 'kebutuhan'; await loadA(S.aid); render(); },
+  upload(el) { if (S.dirty) { toast('Simpan dulu, lalu unggah file.', true); return; } S.upTarget = el.dataset.t; $('#picker').click(); },
+  async delFile(el) { if (!(await confirmBox('Hapus file?', 'File bukti ini akan dihapus.', 'Hapus', true))) return; await run(api('apiDeleteFile', S.token, S.aid, el.dataset.id), 'File dihapus'); S.A.files = S.A.files.filter(f => f.id !== el.dataset.id); render(); },
+  ver(el) { const key = el.dataset.key, k = el.dataset.k, p = key.split('|'); const cur = S.F.ver[key] || {};
+    S.F.ver[key] = { keputusan: k, kode: k === 'KOREKSI' ? (cur.keputusan === 'KOREKSI' ? cur.kode : '') : '', alasan: k === 'KOREKSI' ? (cur.alasan || '') : '' }; S.F.verDirty[key] = true; S.dirty = true; const y = window.scrollY; render(); window.scrollTo(0, y); },
+  acceptRest() { allVerKeys().forEach(k => { if (!S.F.ver[k]) { S.F.ver[k] = { keputusan: 'TERIMA' }; S.F.verDirty[k] = true; } }); S.dirty = true; render(); },
+  async saveVer() { await saveVer(); toast('Keputusan disimpan'); },
+  async lock() { await saveVer(true); if (!(await confirmBox('Kunci kebutuhan?', 'Engine menghitung kebutuhan dari kode final. Setelah dikunci, fakta tidak bisa diubah. UMKM lalu mengisi bukti kapasitas.', 'Kunci kebutuhan'))) return;
+    await run(api('apiLockRequirements', S.token, S.aid), 'Kebutuhan dikunci'); S.tab = 'kebutuhan'; await loadA(S.aid); render(); },
+  async returnUmkm() { const o = modal(`<h3>Kembalikan ke UMKM</h3><p class="muted">Tulis apa yang perlu diperbaiki. UMKM akan melihat catatan ini.</p><textarea id="rn" style="margin-top:10px"></textarea><div class="row" style="margin-top:12px"><span class="sp"></span><button class="btn ghost" data-close>Batal</button><button class="btn pri" id="rnS">Kembalikan</button></div>`);
+    o.querySelector('#rnS').onclick = async () => { const n = o.querySelector('#rn').value.trim(); if (!n) { toast('Tulis catatannya dulu.', true); return; } if (S.dirty) await saveVer(true).catch(() => {}); await run(api('apiReturnToUmkm', S.token, S.aid, n), 'Dikembalikan ke UMKM'); o.remove(); S.dirty = false; await loadA(S.aid); render(); }; },
+  async saveKap() { await saveKap(); toast('Bukti kapasitas disimpan'); },
+  async submitKap() { await saveKap(true); if (!(await confirmBox('Kirim bukti kapasitas?', 'Tim peneliti akan memeriksa dan mengklasifikasikan bukti Anda.', 'Kirim'))) return;
+    await run(api('apiSubmitKapasitas', S.token, S.aid), 'Terkirim'); await loadA(S.aid); render(); },
+  async saveKlas() { S.A.pratinjau = await saveKlas(); S.dirty = false; render(); toast('Pratinjau diperbarui'); },
+  async finalize() { await saveKlas(); S.dirty = false; if (!(await confirmBox('Hitung hasil akhir?', 'Engine MVE menghitung status akhir dan membuat kartu perbaikan. Hasil disimpan dan tidak bisa diubah.', 'Hitung hasil'))) return;
+    await run(api('apiFinalize', S.token, S.aid), 'Hasil akhir tersimpan'); S.tab = 'hasil'; await loadA(S.aid); render(); },
+  print() { S.printAll = true; render(); setTimeout(() => { window.print(); S.printAll = false; render(); }, 60); },
+  toggleCtl(el) { const k = el.dataset.k; S.F.open[k] = !S.F.open[k]; const y = window.scrollY; render(); window.scrollTo(0, y); },
+  openAll(el) { const p = el.dataset.p; (p === 'kap' ? S.A.kapasitas.map(k => 'kap:' + k.control) : (S.A.hasil ? S.A.hasil.viability.map(v => 'res:' + v.Control_ID) : [])).forEach(k => { S.F.open[k] = true; }); render(); },
+  async decide() { const r = document.querySelector('input[name=dec]:checked'); if (!r) { toast('Pilih salah satu keputusan.', true); return; }
+    await run(api('apiRecordDecision', S.token, S.aid, r.value, $('#decNote').value, $('#ack') ? $('#ack').checked : false), 'Keputusan dicatat'); await loadA(S.aid); render(); },
+  async clone(el) { const m = el.dataset.m; if (!(await confirmBox('Buat asesmen ulang?', m === 'KAPASITAS' ? 'Fakta dan kebutuhan sama. Bukti kapasitas lama disalin untuk Anda perbarui.' : 'Jawaban fakta disalin untuk Anda ubah, lalu diverifikasi ulang.', 'Buat'))) return;
+    const id = await run(api('apiCloneAsesmen', S.token, S.aid, m), 'Asesmen ulang dibuat'); go('asesmen', { aid: id, tab: null }); },
+  editCard(el, e) { if (S.dragging) return; editCard(el.dataset.id); },
+  async export(el) { const r = await run(api('apiExport', S.token, el.dataset.anon === '1'), 'Ekspor selesai'); modal(`<h3>Ekspor selesai</h3><p class="muted">${esc(r.nama)} disimpan di folder MVE_Data/Ekspor.</p><p style="margin:14px 0"><a href="${esc(r.url)}" target="_blank" rel="noopener">Buka spreadsheet ekspor ↗</a></p><div class="row"><span class="sp"></span><button class="btn pri" data-close>Tutup</button></div>`); },
+  adminTab(el) { S.adminTab = el.dataset.t; render(); },
+  umkmForm(el) { umkmForm(el.dataset.id); },
+  userForm(el) { userForm(el.dataset.id); },
+  async resetPin(el) { if (!(await confirmBox('Reset PIN?', 'Pengguna akan membuat PIN baru saat masuk berikutnya.', 'Reset'))) return; await run(api('apiAdminResetPin', S.token, el.dataset.id), 'PIN direset'); await loadAdmin(); render(); },
+  async saveSet() { const kv = {}; document.querySelectorAll('[data-set]').forEach(i => { kv[i.dataset.set] = i.value; }); await run(api('apiAdminSaveSettings', S.token, kv), 'Pengaturan disimpan'); await boot(true); },
+  async selfTest() { $('#testOut').innerHTML = '<p class="muted">Menjalankan uji… (sekitar 5–20 detik)</p>'; S.testRes = await run(api('apiAdminSelfTest', S.token)); render(); }
+};
+function allVerKeys() { const ks = []; S.F.aksi.forEach(a => S.R.ACTION_QUESTIONS.forEach(q => ks.push('AKSI|' + a.id + '|' + q))); S.R.AGENT_QUESTIONS.forEach(q => ks.push('AGEN|' + q + '|' + q)); return ks; }
+async function saveProfil(silent) {
+  const P = S.F.profil; await run(api('apiSaveProfil', S.token, S.aid, Object.assign({}, P, { profil: S.R.AGENT_QUESTIONS.map(q => ({ q, code: S.F.agen[q].code, evidenceRef: S.F.agen[q].evidenceRef })) })));
+  S.A.asesmen.namaAgen = P.namaAgen; S.dirty = false; if (!silent) render();
+}
+async function saveAksi(silent) {
+  await run(api('apiSaveAksi', S.token, S.aid, S.F.aksi.map(x => ({ id: x.id, deskripsi: x.deskripsi, evidenceRef: x.evidenceRef, umkm: x.umkm }))));
+  const open = S.F.aksi.map(x => x.open); await loadA(S.aid); S.F.aksi.forEach((x, i) => { x.open = !!open[i]; }); if (!silent) render();
+}
+async function saveVer(silent) {
+  const ds = [];
+  for (const key of Object.keys(S.F.verDirty)) { const v = S.F.ver[key]; if (!v) continue; const p = key.split('|');
+    if (v.keputusan === 'KOREKSI') { const sel = document.querySelector(`[data-ver-kode="${CSS.escape(key)}"]`), al = document.querySelector(`[data-ver-alasan="${CSS.escape(key)}"]`); if (sel) v.kode = sel.value; if (al) v.alasan = al.value; }
+    ds.push({ target: p[0], id: p[0] === 'AKSI' ? p[1] : '', q: p[2], keputusan: v.keputusan, kode: v.kode, alasan: v.alasan }); }
+  if (ds.length) await run(api('apiVerifyFakta', S.token, S.aid, ds));
+  S.dirty = false; await loadA(S.aid); if (!silent) render();
+}
+async function saveKap(silent) {
+  await run(api('apiSaveKapasitas', S.token, S.aid, Object.keys(S.F.kap).map(id => Object.assign({ id }, S.F.kap[id]))));
+  S.dirty = false; if (!silent) render();
+}
+async function saveKlas() { return run(api('apiVerifyKapasitas', S.token, S.aid, Object.keys(S.F.klas).map(id => Object.assign({ id }, S.F.klas[id])))); }
+
+/* ============================================================ events */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]');
+  if (!t) { if (S.menu && !e.target.closest('.user')) { S.menu = false; render(); } return; }
+  const fn = ACT[t.dataset.act]; if (fn) { e.preventDefault(); Promise.resolve(fn(t, e)).catch(() => {}); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'kode') ACT.loginKode().catch(() => {});
+  if (e.key === 'Enter' && (e.target.id === 'pin' || e.target.id === 'pin2')) ACT.loginGo().catch(() => {});
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('opt') && e.target.dataset.act) { e.preventDefault(); ACT.pick(e.target); }
+});
+document.addEventListener('input', e => {
+  const b = e.target.dataset && e.target.dataset.bind; if (b) { setPath(S.F, b, e.target.value); S.dirty = true; return; }
+  if (e.target.matches && e.target.matches('[data-ver-alasan]')) { S.dirty = true; S.F.verDirty[e.target.dataset.verAlasan] = true; const v = S.F.ver[e.target.dataset.verAlasan]; if (v) v.alasan = e.target.value; }
+});
+document.addEventListener('change', e => {
+  const el = e.target, d = el.dataset || {};
+  if (d.kapform) { S.F.kap[d.kapform].usulanForm = el.value; S.dirty = true; }
+  if (d.kapdir) { S.F.kap[d.kapdir].usulanDirection = el.value; S.dirty = true; }
+  if (d.klsub) { S.F.klas[d.klsub].subject = el.value; S.dirty = true; }
+  if (d.klform) { S.F.klas[d.klform].form = el.value; S.dirty = true; }
+  if (d.kldir) { S.F.klas[d.kldir].direction = el.value; S.dirty = true; }
+  if (d.verKode) { const v = S.F.ver[d.verKode]; if (v) v.kode = el.value; S.F.verDirty[d.verKode] = true; S.dirty = true; }
+  if (el.name === 'dec') { const ab = $('#ackBox'); if (ab) ab.style.display = el.value === 'OPERASI_DI_BAWAH_MINIMUM' ? 'flex' : 'none'; }
+  if (el.id === 'boardUmkm') { S.boardUmkm = el.value; loadBoard().then(render).catch(() => {}); }
+});
+document.addEventListener('dragstart', e => { const c = e.target.closest && e.target.closest('[data-card]'); if (c) { S.dragging = true; e.dataTransfer.setData('text/plain', c.dataset.card); } });
+document.addEventListener('dragend', () => { setTimeout(() => { S.dragging = false; }, 50); });
+document.addEventListener('dragover', e => { const col = e.target.closest && e.target.closest('[data-col]'); if (col) { e.preventDefault(); col.classList.add('over'); } });
+document.addEventListener('dragleave', e => { const col = e.target.closest && e.target.closest('[data-col]'); if (col) col.classList.remove('over'); });
+document.addEventListener('drop', async e => {
+  const col = e.target.closest && e.target.closest('[data-col]'); if (!col) return; e.preventDefault(); col.classList.remove('over');
+  const id = e.dataTransfer.getData('text/plain'), k = S.board.cards.find(c => c.id === id); if (!k || k.status === col.dataset.col) return;
+  await run(api('apiSaveCard', S.token, { id, status: col.dataset.col }), 'Kartu dipindah').catch(() => {}); await loadBoard(); render();
+});
+
+/* ============================================================ boot */
+async function boot(keepView) {
+  try { S.app = await api('apiBootstrap'); } catch (e) { S.app = null; }
+  if (!S.token) { S.view = 'login'; S.login = { step: 1, kode: ls.get('mve_kode') || '' }; render(); return; }
+  try { S.me = await api('apiMe', S.token); S.R = S.me.rules; S.app = S.me.app; } catch (e) { if (e.message !== 'SESI_HABIS') logoutLocal(e.message); return; }
+  if (keepView && S.view !== 'login') { await go(S.view); return; }
+  S.view = 'home'; await loadHome().catch(() => {}); render();
+}
+boot();
+</script>
+</body>
+</html>
