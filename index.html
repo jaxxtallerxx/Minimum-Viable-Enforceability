@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0B1220">
+<title>Minimum Viable Enforceability (MVE)</title>
+<meta name="description" content="Asesmen tata kelola agen AI untuk UMKM. CoE SAKTI, Telkom University.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2338BDF8'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='22' text-anchor='middle' fill='%23062033'%3EMVE%3C/text%3E%3C/svg%3E">
+<style>
+  html,body{margin:0;height:100%;background:#0B1220;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  #ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+      font:500 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#94A3B8;background:#0B1220;transition:opacity .4s}
+  #ld .m{width:64px;height:64px;border-radius:18px;background:#38BDF8;color:#062033;font:700 20px system-ui,sans-serif;
+      display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(56,189,248,.45)}
+  #ld .bar{width:140px;height:3px;border-radius:3px;background:#1E293B;overflow:hidden}
+  #ld .bar i{display:block;width:40%;height:100%;background:#38BDF8;animation:g 1.1s infinite ease-in-out}
+  @keyframes g{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+  #fb{display:none;max-width:300px;text-align:center;line-height:1.5}
+  #fb a{color:#38BDF8}
+</style>
+</head>
+<body>
+<div id="ld">
+  <div class="m">MVE</div>
+  <div>Memuat ruang asesmen…</div>
+  <div class="bar"><i></i></div>
+  <div id="fb">Halaman tidak muncul? <a id="direct" target="_top">Buka langsung</a></div>
+</div>
+<script>
+  // Ganti dengan link /exec deployment MVE (akses: Anyone).
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbzZY2pkmmjwXXNwmY1Iz3-0Pf2_-qvqQG9Y_QMuQVDWuIiSJEVFI1fmZKbnJ1K5NIC4/exec';
+  var f = document.createElement('iframe');
+  f.src = APP_URL;
+  f.title = 'MVE';
+  f.allow = 'clipboard-write';
+  f.onload = function () { var l = document.getElementById('ld'); l.style.opacity = 0; setTimeout(function () { l.remove(); }, 400); };
+  document.body.appendChild(f);
+  document.getElementById('direct').href = APP_URL;
+  setTimeout(function () { var fb = document.getElementById('fb'); if (fb) fb.style.display = 'block'; }, 12000);
+</script>
+</body>
+</html>
